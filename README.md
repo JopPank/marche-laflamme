@@ -22,6 +22,16 @@ Lorsque GitHub valide les DNS et émet le certificat, activez **Enforce HTTPS** 
 
 Les documents Word et captures d’écran de travail sont exclus du dépôt par `.gitignore`.
 
+## Google Analytics
+
+Les douze pages de contenu du site chargent la balise GA4 `G-Y2R6YHKQKH` dans leur `<head>`, juste après la déclaration UTF-8. La page de préparation reste sans suivi; `service-gateaux.html` redirige immédiatement vers la Boulangerie, où la visite est mesurée. Aucun conteneur Google Tag Manager n'est nécessaire. Google Signals et la personnalisation publicitaire sont désactivés.
+
+Après publication, ouvrez le site sans bloqueur de suivi, puis utilisez **Test installation** dans les instructions de la balise et le rapport **Temps réel** de Google Analytics. Le suivi peut être bloqué par le navigateur; l'absence de visite mesurée ne prouve donc pas l'absence de visite réelle. Les rapports ne permettent pas d'identifier le propriétaire.
+
+Pour distinguer les visites provenant du lien de présentation, partagez `https://marchelaflamme.jopism.com/?utm_source=presentation&utm_medium=document&utm_campaign=demo`. Ce lien identifie la provenance, pas la personne; un transfert du lien conserve la même attribution. N'insérez aucun nom, courriel ou autre renseignement personnel dans les URL ou les paramètres de suivi.
+
+La balise charge Google Analytics dès l'ouverture de ces pages; aucun mécanisme de consentement n'est ajouté. Avant une utilisation auprès de clients réels, faites valider les obligations de consentement et d'information relatives aux témoins et à la collecte de données. Dans les paramètres de mesure améliorée du flux GA4, désactivez les interactions avec les formulaires si seules les visites sont nécessaires.
+
 ## Performance et accessibilité
 
 Les images des cartes de fromages, traiteur et gâteaux de l'accueil sont servies localement en WebP (`assets/department-*.webp`). Les pains utilisent deux variantes de 480 et 960 pixels avec `srcset` et `sizes`, sur l'accueil et la page Boulangerie. La photo de l'équipe utilise `assets/marche-laflamme-equipe.webp`, sans modifier le cadrage des visages.
