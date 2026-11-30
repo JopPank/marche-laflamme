@@ -6,7 +6,7 @@ chatStyles.rel = "stylesheet";
 chatStyles.href = "./chat.css";
 document.head.append(chatStyles);
 const chatScript = document.createElement("script");
-chatScript.src = "./chat.js";
+chatScript.src = "./chat.js?v=20261130-followup";
 document.head.append(chatScript);
 
 const demoFormLoader = document.querySelector(".demo-form-loader");

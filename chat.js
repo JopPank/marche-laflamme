@@ -5,8 +5,8 @@
   const text = {
     fr: {
       open: "Clavarder", close: "Fermer le clavardage", title: "Questions au marché",
-      intro: "Démonstration avec IA : posez une question à la fois sur les renseignements du site. Les réponses peuvent être incorrectes; confirmez auprès du marché.",
-      privacy: "Votre question est envoyée à Cloudflare pour être traitée. N’indiquez aucun renseignement personnel ou sensible.",
+      intro: "Démonstration avec IA : les renseignements du site ne sont pas confirmés par le marché et peuvent être périmés. Vérifiez les réponses auprès du marché.",
+      privacy: "Votre question et la catégorie précédente sont envoyées à Cloudflare. N’indiquez aucun renseignement personnel ou sensible.",
       placeholder: "Votre question", send: "Envoyer", source: "Voir la source",
       unavailable: "Le clavardage n’est pas encore configuré. Appelez le (819) 684-4156.",
       error: "Le service est temporairement indisponible ou sa limite est atteinte. Réessayez plus tard ou appelez le (819) 684-4156.",
@@ -14,8 +14,8 @@
     },
     en: {
       open: "Chat", close: "Close chat", title: "Questions for the market",
-      intro: "AI demonstration: ask one question at a time about information on this site. Answers may be wrong; confirm with the market.",
-      privacy: "Your question is sent to Cloudflare for processing. Do not include personal or sensitive information.",
+      intro: "AI demonstration: this site's information has not been confirmed by the market and may be outdated. Verify answers with the market.",
+      privacy: "Your question and the previous topic are sent to Cloudflare. Do not include personal or sensitive information.",
       placeholder: "Your question", send: "Send", source: "View source",
       unavailable: "Chat is not configured yet. Call (819) 684-4156.",
       error: "The service is temporarily unavailable or its limit has been reached. Try again later or call (819) 684-4156.",
@@ -54,6 +54,7 @@
   const send = form.querySelector("button");
   const status = container.querySelector(".chat__status");
   const messages = container.querySelector(".chat__messages");
+  let previousTopic = null;
 
   container.querySelector("#chat-title").textContent = text.title;
   container.querySelector(".chat__intro").textContent = text.intro;
@@ -94,7 +95,7 @@
       const result = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, language }),
+        body: JSON.stringify({ message, language, previousTopic }),
         signal: controller.signal,
       });
       if (!result.ok) throw new Error(`Chat request failed: ${result.status}`);
@@ -118,6 +119,7 @@
       link.textContent = text.source;
       answer.append(document.createElement("br"), link);
       messages.append(userMessage, answer);
+      previousTopic = typeof data.topic === "string" ? data.topic : null;
       question.value = "";
       status.textContent = "";
       messages.scrollTop = messages.scrollHeight;

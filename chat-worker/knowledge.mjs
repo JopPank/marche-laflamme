@@ -62,6 +62,61 @@ export const answers = {
   },
 };
 
+const producePath = "fruits-legumes.html#produce-platters";
+const produceItems = [
+  ["fruit_explosion", "L’explosion de fruits", "Fruit explosion", "36,99 $", "$36.99",
+    "Melon miel, cantaloup, raisins rouges et verts, fraises, framboises et oranges. 10 à 12 personnes.",
+    "Honeydew, cantaloupe, red and green grapes, strawberries, raspberries and oranges. Serves 10–12."],
+  ["fruit_dip", "Fruits et trempette de yogourt ou chocolat", "Fruit with yogurt or chocolate dip", "34,99 $", "$34.99",
+    "Bleuets, clémentines, raisins rouges et verts, cantaloup, melon miel, ananas et fraises, avec trempette au yogourt à la vanille ou au chocolat. 10 à 12 personnes.",
+    "Blueberries, clementines, red and green grapes, cantaloupe, honeydew, pineapple and strawberries, with vanilla yogurt or chocolate dip. Serves 10–12."],
+  ["tutti_frutti", "Tutti Frutti", "Tutti Frutti", "29,99 $", "$29.99",
+    "Melon d’eau, oranges, ananas, mûres et framboises. 10 à 12 personnes.",
+    "Watermelon, oranges, pineapple, blackberries and raspberries. Serves 10–12."],
+  ["fruit_salad", "Salade de fruits", "Fruit salad", "15,99 $ / kg", "$15.99 / kg",
+    "Cantaloup, melon miel, melon d’eau, fraises, framboises, bleuets et raisins rouges et verts. Vendu au poids.",
+    "Cantaloupe, honeydew, watermelon, strawberries, raspberries, blueberries, and red and green grapes. Sold by weight."],
+  ["chocolate_strawberries", "Fraises aux deux chocolats", "Strawberries with two chocolates", "29,99 $", "$29.99",
+    "Fraises au chocolat au lait, décorées de chocolat blanc. 6 à 8 personnes.",
+    "Milk-chocolate strawberries decorated with white chocolate. Serves 6–8."],
+  ["chocolate_berries", "Folie chocolatée et ses petits fruits", "Chocolate and berry delight", "49,99 $", "$49.99",
+    "Fruits des champs, tablettes de chocolat et petites boules croquantes au chocolat. 10 à 12 personnes.",
+    "Berries, chocolate bars and small crunchy chocolate balls. Serves 10–12."],
+  ["market_discoveries", "Découvertes du marché", "Market discoveries", "35,99 $", "$35.99",
+    "Concombres libanais, poivrons jaunes et rouges, tomates et carottes nantaises, avec houmous au choix. 10 à 12 personnes.",
+    "Lebanese cucumbers, yellow and red peppers, tomatoes and Nantes carrots, with a choice of hummus. Serves 10–12."],
+  ["vitamine", "Le vitaminé", "Le vitaminé vegetable platter", "34,99 $", "$34.99",
+    "Carottes miniatures, concombres, tomates cerises, brocoli, chou-fleur, poivrons et céleri, avec trempette de légumes au choix. 10 à 12 personnes.",
+    "Baby carrots, cucumbers, cherry tomatoes, broccoli, cauliflower, peppers and celery, with a choice of vegetable dip. Serves 10–12."],
+  ["chef_salad", "Salade du chef", "Chef salad", "14,99 $", "$14.99",
+    "Poivrons rouges, concombres, tomates, carottes et oignons rouges, avec vinaigrette au choix.",
+    "Red peppers, cucumbers, tomatoes, carrots and red onions, with a choice of dressing."],
+  ["caesar_salad", "Salade César", "Caesar salad", "18,99 $", "$18.99",
+    "Laitue romaine, parmesan et bacon, avec vinaigrette César.",
+    "Romaine lettuce, parmesan and bacon, with Caesar dressing."],
+  ["arugula_salad", "Salade de roquette, fraises et noix", "Arugula, strawberry and nut salad", "20,99 $", "$20.99",
+    "Roquette, fraises, morceaux de pacanes et pétales de parmesan, avec vinaigrette au choix.",
+    "Arugula, strawberries, pecan pieces and parmesan shavings, with a choice of dressing."],
+  ["green_salad", "Salade verte aux fruits et noix", "Green salad with fruit and nuts", "12,99 $", "$12.99",
+    "Salade verte, mandarines, fruits séchés et noix, avec vinaigrette au choix.",
+    "Green salad, mandarins, dried fruit and nuts, with a choice of dressing."],
+  ["tuscan_salad", "Salade toscane", "Tuscan salad", "26,99 $", "$26.99",
+    "Mélange de salade, tomates cerises, concombres libanais, poivrons rouges, artichauts et oignons rouges, avec vinaigrette au choix.",
+    "Mixed greens, cherry tomatoes, Lebanese cucumbers, red peppers, artichokes and red onions, with a choice of dressing."],
+  ["caprese_salad", "Salade caprese", "Caprese salad", "29,99 $", "$29.99",
+    "Bocconcini, tomates italiennes et olives méli-mélo sur un lit de roquette.",
+    "Bocconcini, Italian tomatoes and mixed olives on a bed of arugula."],
+];
+
+for (const [id, nameFr, nameEn, priceFr, priceEn, detailsFr, detailsEn] of produceItems) {
+  answers[id] = {
+    topic: `Price, ingredients or servings of the specific product "${nameFr}" / "${nameEn}"`,
+    fr: `${nameFr} : prix affiché ${priceFr}. ${detailsFr} Prix vérifié sur le site le 25 octobre 2026; confirmez le prix, les ingrédients et la disponibilité avec le marché. Prévoir au moins 48 h.`,
+    en: `${nameEn}: posted price ${priceEn}. ${detailsEn} Price checked on the site October 25, 2026; confirm the price, ingredients and availability with the market. Allow at least 48 hours.`,
+    path: producePath,
+  };
+}
+
 export const fallback = {
   fr: "Je ne trouve pas cette information dans les renseignements disponibles. Appelez le marché au (819) 684-4156 pour confirmer.",
   en: "I can't find that information in the available details. Please call the market at (819) 684-4156 to confirm.",
