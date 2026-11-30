@@ -12,6 +12,21 @@ python -m http.server 8000
 
 Puis visitez `http://localhost:8000`.
 
+## Clavardage IA (démonstration)
+
+Le widget FR/EN apparaît sur les pages du site qui utilisent `app.js` et pointe vers le Worker configuré dans `chat.js`. Il ne transmet pas de commande. Il traite une question à la fois, sans historique envoyé à l'IA. Les visiteurs sont avertis avant l'envoi que leur question sera traitée par Cloudflare et qu'ils ne doivent pas saisir de renseignements personnels ou sensibles.
+
+Le Worker utilise Workers AI pour choisir une catégorie parmi les réponses rédigées dans `chat-worker/knowledge.mjs`. Le texte affiché et son lien proviennent uniquement de cette liste, et non de la réponse libre du modèle. La classification peut néanmoins se tromper : elle ne garantit pas que la réponse correspond à la question. Les questions non reconnues invitent à appeler le marché. Il ne s'agit pas d'un modèle entraîné sur le site. Les réponses couvrent un sous-ensemble des renseignements publiés et renvoient aux pages concernées pour les autres détails; les promotions périmées ne sont pas utilisées comme offres actuelles. Vérifiez et mettez à jour les deux langues lors de chaque changement des pages sources, notamment les prix et les heures, et faites approuver les renseignements par le marché avant toute utilisation réelle.
+
+Pour activer le service :
+
+1. Créez un compte Cloudflare et activez Workers et Workers AI. Le forfait gratuit inclut actuellement 10 000 neurons IA par jour; la consommation dépend du modèle et du volume. Consultez les [prix et limites de Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) et ceux de [Workers](https://developers.cloudflare.com/workers/platform/pricing/). L'IA devient indisponible après épuisement du quota gratuit; un forfait payant peut occasionner des frais.
+2. Dans `chat-worker/wrangler.toml`, vérifiez `ALLOWED_ORIGINS` et ajoutez au besoin les origines exactes du site (protocole, domaine et port, sans chemin). Remplacez `namespace_id` si `1001` est déjà utilisé par un autre limiteur du compte.
+3. Installez ou utilisez Wrangler 4.36.0 ou plus récent, connectez-vous à Cloudflare, puis depuis `chat-worker` lancez `npx wrangler deploy`. Notez l'URL HTTPS du Worker fournie par Cloudflare.
+4. Si l'URL du Worker change, mettez à jour `endpoint` dans `chat.js` avec cette URL suivie de `/chat`, puis publiez le site. Ne mettez aucune clé API dans le navigateur ou dans le dépôt. Testez les deux langues, les questions inconnues, les prix et l'erreur de service.
+
+Le Worker accepte uniquement les origines configurées, limite les messages et applique une limite approximative de 10 requêtes par minute par adresse IP et par emplacement Cloudflare. Ce n'est pas une authentification ni une protection stricte contre les abus : un client peut falsifier l'origine et les adresses IP partagées peuvent toucher plusieurs visiteurs. Surveillez l'utilisation et ajoutez des protections Cloudflare adaptées avant une mise en production. En développement local, Workers AI utilise également le compte Cloudflare et son quota. Aucun message n'est stocké par le code du site ou du Worker; consultez les politiques de Cloudflare concernant le traitement et la conservation, puis faites valider les obligations de confidentialité avant un usage réel.
+
 ## Déploiement sur `marchelaflamme.jopism.com`
 
 Le dépôt est [JopPank/marche-laflamme](https://github.com/JopPank/marche-laflamme). GitHub Pages publie la branche `main`, dossier racine. Le fichier `CNAME` fixe le domaine personnalisé; `.nojekyll` permet de servir directement les fichiers.

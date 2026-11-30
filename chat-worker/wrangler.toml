@@ -1,0 +1,17 @@
+name = "marche-laflamme-chat"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+
+[ai]
+binding = "AI"
+
+[vars]
+ALLOWED_ORIGINS = "https://marchelaflamme.jopism.com,http://localhost:8000,http://127.0.0.1:8000"
+
+[[ratelimits]]
+name = "CHAT_LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60

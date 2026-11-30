@@ -1,6 +1,14 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#navigation");
 
+const chatStyles = document.createElement("link");
+chatStyles.rel = "stylesheet";
+chatStyles.href = "./chat.css";
+document.head.append(chatStyles);
+const chatScript = document.createElement("script");
+chatScript.src = "./chat.js";
+document.head.append(chatScript);
+
 const demoFormLoader = document.querySelector(".demo-form-loader");
 if (demoFormLoader) {
   demoFormLoader.addEventListener("toggle", () => {

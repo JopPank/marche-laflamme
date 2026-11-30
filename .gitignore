@@ -6,6 +6,7 @@
 !assets/boulangerie-muffins.png
 !assets/bakery-fruit-tarts.png
 node_modules/
+.wrangler/
 .env
 .env.*
 !.env.example
