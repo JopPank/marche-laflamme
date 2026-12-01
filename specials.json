@@ -1,0 +1,21 @@
+{
+  "start": "2026-11-26",
+  "end": "2026-12-02",
+  "items": [
+    {"id":"pork-hocks","category":"butcher","name":{"fr":"Jarret de porc frais","en":"Fresh pork hocks"},"price":{"fr":"1,99 $ / lb","en":"$1.99 / lb"},"detail":{"fr":"4,39 $ / kg","en":"$4.39 / kg"},"hero":true},
+    {"id":"lettuce","category":"produce","name":{"fr":"Laitue iceberg","en":"Iceberg lettuce"},"price":{"fr":"2,49 $ ch.","en":"$2.49 each"}},
+    {"id":"raspberries","category":"produce","name":{"fr":"Framboises","en":"Raspberries"},"price":{"fr":"2,49 $ ch.","en":"$2.49 each"},"hero":true},
+    {"id":"oranges","category":"produce","name":{"fr":"Oranges","en":"Oranges"},"price":{"fr":"3,99 $ ch.","en":"$3.99 each"},"detail":{"fr":"Sac de 3 lb","en":"3 lb bag"}},
+    {"id":"carrots","category":"produce","name":{"fr":"Carottes","en":"Carrots"},"price":{"fr":"0,99 $","en":"$0.99"},"detail":{"fr":"2 lb","en":"2 lb"},"hero":true},
+    {"id":"pleine-lune","category":"deli","name":{"fr":"Fromage Pleine Lune","en":"Pleine Lune cheese"},"price":{"fr":"14,99 $","en":"$14.99"},"detail":{"fr":"450 g","en":"450 g"}},
+    {"id":"goat-cheese","category":"deli","name":{"fr":"Fromages de chèvre assortis Woolwich","en":"Woolwich assorted goat cheeses"},"price":{"fr":"3,39 $","en":"$3.39"},"detail":{"fr":"113 g","en":"113 g"}},
+    {"id":"ham","category":"deli","name":{"fr":"Jambon Forêt noire Brandt","en":"Brandt Black Forest ham"},"price":{"fr":"1,99 $ / 100 g","en":"$1.99 / 100 g"},"image":"./assets/specials-ham.webp","hero":true},
+    {"id":"salami","category":"deli","name":{"fr":"Salami Classico Lester","en":"Lester Classico salami"},"price":{"fr":"1,89 $ / 100 g","en":"$1.89 / 100 g"}},
+    {"id":"parmesan","category":"deli","name":{"fr":"Parmesan râpé Grande","en":"Grande grated Parmesan"},"price":{"fr":"2,19 $ / 100 g","en":"$2.19 / 100 g"}},
+    {"id":"capicollo","category":"deli","name":{"fr":"Capicollo Mastro doux ou fort","en":"Mastro mild or hot capicollo"},"price":{"fr":"2,29 $ / 100 g","en":"$2.29 / 100 g"}},
+    {"id":"pasta-sauce","category":"grocery","name":{"fr":"Sauce pour pâtes Classico","en":"Classico pasta sauce"},"price":{"fr":"2,97 $ ch.","en":"$2.97 each"},"detail":{"fr":"650 ml","en":"650 ml"}},
+    {"id":"pasta","category":"grocery","name":{"fr":"Pâtes Barilla","en":"Barilla pasta"},"price":{"fr":"1,97 $ ch.","en":"$1.97 each"},"detail":{"fr":"410 g","en":"410 g"},"hero":true},
+    {"id":"orange-juice","category":"grocery","name":{"fr":"Jus d’orange Compliments","en":"Compliments orange juice"},"price":{"fr":"3,97 $ ch.","en":"$3.97 each"},"detail":{"fr":"1,36 L","en":"1.36 L"}},
+    {"id":"triscuit","category":"grocery","name":{"fr":"Christie Triscuit assortis","en":"Assorted Christie Triscuit"},"price":{"fr":"2,33 $ ch.","en":"$2.33 each"},"detail":{"fr":"200 g","en":"200 g"}}
+  ]
+}

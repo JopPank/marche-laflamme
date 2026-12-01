@@ -4,7 +4,7 @@ Site vitrine statique bilingue français / anglais, conçu pour un déploiement 
 
 ## Aperçu local
 
-Ouvrez `index.html` dans un navigateur, ou lancez un serveur local depuis ce dossier :
+Lancez un serveur local depuis ce dossier (les spéciaux chargent un fichier JSON et ne fonctionnent pas en ouvrant directement le fichier HTML) :
 
 ```sh
 python -m http.server 8000
@@ -55,7 +55,7 @@ Les images des cartes de fromages, traiteur et gâteaux de l'accueil sont servie
 
 Sur l'accueil, la feuille Google Fonts est préchargée puis appliquée sans bloquer le premier rendu; les polices de remplacement et `display=swap` restent en place, avec une feuille de style de secours sans JavaScript.
 
-Les six cartes de spéciaux utilisent des photos de produits locales en WebP de 640 × 416 pixels (`assets/specials-{chicken,peppers,celery,apples,ham,camembert}.webp`), plutôt que les recadrages flous de la circulaire. Elles sont illustratives, sans prix ni texte imprimé dans l'image; les offres et le lien vers la circulaire complète restent inchangés. Les photos de jambon et de camembert ne représentent pas nécessairement les marques annoncées. Lors d'un changement d'édition, adaptez les photos aux produits annoncés en même temps que les prix et les dates.
+Les photos locales des spéciaux sont illustratives et ne représentent pas nécessairement les marques annoncées. Les offres sans photo affichent leur catégorie.
 
 Photos utilisées sous la [licence Pexels](https://www.pexels.com/license/), avec recadrage et compression :
 - [Jambon tranché, photo 5491281](https://www.pexels.com/photo/sliced-ham-on-brown-wooden-board-5491281/).
@@ -113,9 +113,16 @@ La page Livraison utilise la photo fournie `Delivery Truck.png`, optimisée en `
 
 La section **Circulaire et promotions / Les spéciaux de la semaine** apparaît immédiatement sous la navigation, avant le bandeau du marché, comme point d'entrée prioritaire. La capture Metro fournie sert de référence de hiérarchie seulement; aucune image de produit ou promotion Metro n'est publiée. Les cartes de rayons reprennent des photos déjà utilisées sur le site : saucisses maison de la page officielle de boucherie, légumes recadrés de la circulaire, puis fromages, beignes, bouchées traiteur et gâteau des pages de services. Les badges numérotés des images des cartes ont été retirés.
 
-Le bandeau de spéciaux présente six offres transcrites de la circulaire officielle du **22 au 28 octobre 2026** : poitrine de poulet désossée (5,99 $/lb), trio de poivrons (2,99 $ chacun), céleri (2 pour 3 $), pommes Royal Gala ou Granny Smith (1,49 $/lb), jambon Forêt noire Black and Barrel (1,39 $/100 g) et camembert canadien (2,89 $/100 g). Les deux dernières offres ont été vérifiées dans le visuel de cette édition le 30 octobre. Le bandeau élargi est aligné à gauche avec une marge de 32 px; sur grand écran, la carte de circulaire accompagne trois colonnes de deux offres. Les photos sont illustratives; le lien du bandeau ouvre la page officielle pour consulter l'ensemble des offres, formats et conditions.
+### Circulaire structurée
 
-**Pas de synchronisation hebdomadaire automatique.** Les dates, prix, offres et URL du visuel sont saisis manuellement et peuvent changer chaque semaine. Avant de publier une nouvelle édition, vérifiez la circulaire officielle et mettez à jour dans `index.html` les dates, offres et lien du visuel ainsi que les recadrages dans `styles.css`. Ne présentez pas une ancienne édition comme une nouvelle promotion; les prix et offres du bandeau sont limités aux dates indiquées. `assets/circulaire-a-venir.svg` reste disponible comme illustration d'attente, mais n'est plus affichée.
+L'accueil et `speciaux-hebdomadaires.html` chargent `specials.json`. L'édition du **26 novembre au 2 décembre 2026** est transcrite de l'image fournie; les conditions et disponibilités doivent être confirmées par le marché. L'interface signale les éditions à venir et terminées selon la date à Aylmer, sans les présenter comme des prix actuels. La page officielle reste la référence. La circulaire est uniquement consultative : aucun ajout à une liste ni bouton de commande. Laflamme Express reste une démonstration séparée.
+
+Pour chaque édition :
+1. Obtenir et vérifier la liste du marché, y compris les dates, les unités, les formats, les conditions et les traductions. Ne pas inventer d'information manquante.
+2. Remplacer les dates ISO `start` et `end` et le tableau `items` dans `specials.json`. Chaque article a un `id` unique, une catégorie (`butcher`, `produce`, `deli` ou `grocery`), les noms et prix `fr` et `en`, et facultativement `detail` bilingue, `image` (chemin local) et `hero: true`. Utiliser jusqu'à cinq vedettes pour la carte sociale; l'accueil affiche jusqu'à trois vedettes, d'abord celles avec photo. Les photos doivent être autorisées et illustratives; les autres cartes affichent leur catégorie.
+3. Vérifier l'accueil, la page et ses filtres en FR et EN sur mobile, ainsi que la carte sociale (`?view=social`), puis publier les fichiers sur l'hébergement configuré. Le visuel carré peut être capturé ou imprimé; sur un écran suffisamment large et à 100 % de zoom, il mesure 1080 × 1080 pixels CSS. Sa légende bilingue est modifiable et copiable. Vérifier le texte et les conditions avant toute publication.
+
+Un outil d'IA peut aider à transcrire une liste en reprenant exactement la structure de `specials.json` : demander les deux langues, les unités et dates ISO, et de signaler toute valeur illisible plutôt que de l'inventer. Toujours comparer le résultat à la source. Il n'y a pas de synchronisation automatique, d'envoi sur les réseaux sociaux ni d'intégration Canva.
 
 Le logo fourni (`marché laflamme logo.png`) est optimisé en `assets/marche-laflamme-logo.webp` et remplace les anciens emblèmes dessinés dans l'en-tête, le bandeau et la carte du formulaire. Ses proportions sont conservées. La photo de l'équipe dans le bandeau d'accueil est recadrée depuis la capture fournie et enregistrée dans `assets/marche-laflamme-equipe.jpg`. Le bandeau est moins haut sur ordinateur et mobile; la photo conserve une présentation distincte sur mobile. Son cadrage est aligné en haut à toutes les tailles pour conserver les visages entiers sans augmenter la hauteur du bandeau.
 
@@ -248,5 +255,5 @@ Vérifiez le domaine (le nom existant contient bien `marche`, avec un `e`), les 
 - `fiche-preparation.html`, `fiche-preparation.css`, `fiche-preparation.js` — saisie manuelle et impression d'une fiche de démonstration, sans backend.
 - `tally-picking-slip.formula.txt` — copie de récupération de la formule native de la fiche Google Sheets connectée; aucune réponse client.
 - `assets/marche-laflamme-logo.webp`, `assets/marche-laflamme-equipe.jpg` — logo fourni et photo recadrée de l'équipe dans le bandeau d'accueil. `assets/marche-laflamme-banner.webp` est conservée, mais n'est plus utilisée.
-- `assets/circulaire-a-venir.svg` — ancienne illustration d'attente, conservée mais non affichée; la circulaire datée est chargée depuis le site officiel.
+- `specials.json`, `specials.js`, `specials.css` — données, affichage bilingue et carte sociale de la circulaire.
 - `assets/storefront.webp` — ancienne image de façade, conservée mais non utilisée sur la page.

@@ -754,6 +754,9 @@ const english = {
   "de cette édition.": "in this edition.",
   "Le visuel officiel est en français. Ouvrez l’image pour l’agrandir; les dates et conditions de la circulaire s’appliquent.": "The official flyer image is in French. Open it to enlarge; flyer dates and conditions apply.",
   "Circulaire du Marché Laflamme du 22 au 28 octobre 2026 — ouvrir pour agrandir": "Marché Laflamme flyer for October 22–28, 2026 — open to enlarge",
+  "Consultez la circulaire officielle pour les offres et conditions.": "Consult the official flyer for offers and conditions.",
+  "Chargement des offres…": "Loading offers…",
+  "Activez JavaScript ou consultez la circulaire officielle.": "Enable JavaScript or consult the official flyer.",
 };
 
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
