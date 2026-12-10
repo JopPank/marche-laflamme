@@ -775,7 +775,7 @@ const english = {
 };
 
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-const language = requestedLanguage === "en" ? "en" : "fr";
+const language = requestedLanguage === "en" || window.location.pathname.startsWith("/en/") ? "en" : "fr";
 const languageButtons = document.querySelectorAll("[data-language]");
 
 const currentUrl = new URL(window.location.href);
