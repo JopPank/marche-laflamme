@@ -1,7 +1,8 @@
 (() => {
   // Set this to the deployed Worker URL ending in /chat.
   const endpoint = "https://marche-laflamme-chat.broad-feather-47ee.workers.dev/chat";
-  const language = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "fr";
+  const requestedLanguage = new URLSearchParams(location.search).get("lang");
+  const language = requestedLanguage ? (requestedLanguage === "en" ? "en" : "fr") : (location.pathname.startsWith("/en/") ? "en" : "fr");
   const text = {
     fr: {
       open: "Clavarder", close: "Fermer le clavardage", title: "Questions au marché",

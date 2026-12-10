@@ -5,7 +5,7 @@ const english = {
   "Quelles sont les heures d’ouverture du Marché Laflamme?": "What are Marché Laflamme's opening hours?",
   "Les heures publiées actuellement sur le site sont du lundi au dimanche, de 8 h à 22 h, au 126, rue Principale à Gatineau (secteur Aylmer). Les heures des jours fériés peuvent varier; appelez pour confirmer.": "The confirmed hours are Monday to Sunday, 8 a.m. to 10 p.m., at 126 rue Principale in Gatineau's Aylmer sector. Holiday hours must be confirmed by phone.",
   "Livrez-vous à domicile à Aylmer et quels sont les frais?": "Do you deliver groceries in Aylmer, and what is the fee?",
-  "Le service confirmé couvre un rayon de 5 km autour du magasin. La livraison est gratuite pour les commandes de plus de 50 $. Pour les autres montants, les créneaux et les modalités, appelez pour confirmer votre adresse.": "The confirmed service covers a 5 km radius around the store. Delivery is free for orders over $50. For other amounts, time slots and terms, call to confirm your address.",
+  "Le marché annonce un rayon de livraison de 5 km. La circulaire annonce la livraison gratuite du lundi au vendredi pour un achat minimum de 50 $ effectué en magasin. Pour les autres commandes, appelez pour confirmer l’admissibilité, les frais et les modalités.": "The market advertises delivery within a 5 km radius. The flyer advertises free delivery Monday to Friday with a minimum $50 in-store purchase. Call to confirm eligibility, fees and terms for other orders.",
   "Combien de temps faut-il pour commander un gâteau, un plateau ou une coupe de viande?": "How much notice is needed for a cake, platter or custom meat cut?",
   "Peut-on ajouter une image comestible à un gâteau?": "Can an edible image be added to a cake?",
   "Les plats du comptoir sont-ils proposés en portions individuelles ou familiales?": "Are counter meals offered in individual or family portions?",
@@ -46,12 +46,14 @@ const english = {
   "Livraison à Domicile": "Home Delivery",
   "Deux façons": "Two ways",
   "de faire vos courses.": "to shop.",
-  "Gratuit pour les commandes de 50$ et +": "Free for orders of $50 and up",
+  "Offre de livraison de la circulaire": "Flyer delivery offer",
   "Plusieurs": "Several",
   "options disponibles.": "options available.",
   "Vous pouvez commander à l’avance et venir récupérer votre commande au magasin ou nous la faire livrer directement à votre porte !": "You can order ahead and pick up your order at the store or have it delivered right to your door!",
-  "Venez en magasin, sélectionnez vos articles et nous vous les livrerons gratuitement à votre domicile (pour les commandes de plus de 50$).": "Shop in store, select your items, and we will deliver them to your home free of charge (for orders over $50).",
-  "Commandez par téléphone ou avec Laflamme Express pour une livraison dans le rayon confirmé de 5 km. La livraison est gratuite pour les commandes de plus de 50 $; confirmez le tarif des commandes de 50 $ ou moins avec le marché.": "Order by phone or with Laflamme Express for delivery within the confirmed 5 km radius. Delivery is free for orders over $50; confirm the fee for orders of $50 or less with the market.",
+  "La circulaire annonce la livraison gratuite du lundi au vendredi pour un achat minimum de 50 $ effectué en magasin. Le marché se réserve le droit de limiter les quantités.": "The flyer advertises free delivery Monday to Friday with a minimum $50 in-store purchase. The store reserves the right to limit quantities.",
+  "Le marché annonce un rayon de livraison de 5 km. Pour les commandes par téléphone ou avec Laflamme Express, appelez afin de confirmer l’admissibilité, les frais et les modalités.": "The market advertises delivery within a 5 km radius. For orders by phone or with Laflamme Express, call to confirm eligibility, fees and terms.",
+  "L’offre de livraison gratuite publiée sur la circulaire s’applique du lundi au vendredi avec un achat minimum de 50 $ effectué en magasin. Pour toute autre commande, confirmez l’admissibilité, les frais et les créneaux avec l’équipe. Le rayon annoncé est de 5 km.": "The flyer’s free-delivery offer applies Monday to Friday with a minimum $50 in-store purchase. For any other order, confirm eligibility, fees and time slots with the team. The advertised delivery radius is 5 km.",
+  "La circulaire annonce la livraison gratuite du lundi au vendredi pour un achat minimum de 50 $ effectué en magasin. Pour les commandes par téléphone ou Laflamme Express, confirmez les modalités auprès du marché.": "The flyer advertises free delivery Monday to Friday with a minimum $50 in-store purchase. Contact the market to confirm terms for phone or Laflamme Express orders.",
   "Nous offrons une grande variété de plats prêts à manger lorsque vous n’avez pas d’idées ou de temps pour vos repas! Nous préparons des sandwichs, pizzas et collations maison chaque jour.": "We offer a wide variety of ready-to-eat meals for when you are short on ideas or time. We prepare sandwiches, pizzas and homemade snacks every day.",
   "Nous offrons aussi une grande variété de plats cuisinés en magasin. Tous soigneusement préparés, ils vous feront rappeler les plats préparés chez vous, mais cela sans effort!": "We also offer a wide variety of prepared meals in store. Carefully made, they will remind you of home-cooked meals, without the effort!",
   "Camion de livraison du Marché Laflamme décoré de fruits et légumes": "Marché Laflamme delivery truck decorated with fruit and vegetables",
@@ -667,11 +669,11 @@ const english = {
   "Trois façons": "Three ways",
   "de faire vos courses.": "to shop.",
   "Vous magasinez, le marché livre": "You shop, the market delivers",
-  "Sélectionnez vos articles en magasin. La livraison est annoncée gratuite pour les commandes de plus de 50 $.": "Choose your items in-store. Delivery is advertised as free for orders over $50.",
+  "Sélectionnez vos articles en magasin. La livraison est annoncée gratuite pour les commandes de plus de 50 $.": "The flyer advertises free delivery Monday to Friday with a minimum $50 in-store purchase. Confirm the current offer and terms with the market.",
   "Commande préparée et livrée": "Prepared and delivered orders",
-  "Commandez par téléphone. Livraison gratuite pour les commandes de plus de 50 $.": "Order by phone. Delivery is free for orders over $50.",
+  "Commandez par téléphone. Livraison gratuite pour les commandes de plus de 50 $.": "Call the market to confirm delivery eligibility, fees and terms for phone orders.",
   "Commande préparée pour cueillette": "Orders prepared for pickup",
-  "Commandez à l’avance puis récupérez vos articles. La préparation est annoncée gratuite pour les commandes de plus de 50 $.": "Order ahead, then pick up your items. Preparation is advertised as free for orders over $50.",
+  "Commandez à l’avance puis récupérez vos articles. La préparation est annoncée gratuite pour les commandes de plus de 50 $.": "Order ahead and pick up your items. Confirm any preparation fees with the market.",
   "Avant de": "Before",
   "commander.": "ordering.",
   "Le site officiel ne précise pas le tarif à exactement 50 $, les créneaux de livraison ni les frais de préparation des petites cueillettes. Confirmez ces détails avec l’équipe. Aucune livraison dans tout Gatineau n’est promise.": "The official site does not specify fees at exactly $50, delivery time slots or preparation fees for smaller pickup orders. Confirm these details with the team. Delivery throughout Gatineau is not promised.",
@@ -775,7 +777,8 @@ const english = {
 };
 
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-const language = requestedLanguage === "en" || window.location.pathname.startsWith("/en/") ? "en" : "fr";
+const isStaticEnglishPage = window.location.pathname.startsWith("/en/");
+const language = requestedLanguage ? (requestedLanguage === "en" ? "en" : "fr") : (isStaticEnglishPage ? "en" : "fr");
 const languageButtons = document.querySelectorAll("[data-language]");
 
 const currentUrl = new URL(window.location.href);
@@ -783,20 +786,40 @@ currentUrl.searchParams.delete("lang");
 const frUrl = new URL(currentUrl);
 const enUrl = new URL(currentUrl);
 enUrl.searchParams.set("lang", "en");
-[
-  ["fr-CA", frUrl.href],
-  ["en-CA", enUrl.href],
-  ["x-default", frUrl.href]
-].forEach(([hreflang, href]) => {
-  let link = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
-  if (!link) {
-    link = document.createElement("link");
-    link.rel = "alternate";
-    link.hreflang = hreflang;
-    document.head.append(link);
-  }
-  link.href = href;
-});
+if (!isStaticEnglishPage) {
+  const staticEnglishPages = {
+    "/": "/en/",
+    "/index.html": "/en/",
+    "/a-propos.html": "/en/about.html",
+    "/boulangerie.html": "/en/bakery.html",
+    "/service-boucherie.html": "/en/butcher.html",
+    "/charcuterie-fromage.html": "/en/deli.html",
+    "/contact.html": "/en/contact.html",
+    "/fruits-legumes.html": "/en/produce.html",
+    "/livraison.html": "/en/delivery.html",
+    "/pret-a-manger.html": "/en/prepared-meals.html",
+    "/service-traiteur.html": "/en/catering.html",
+    "/speciaux-hebdomadaires.html": "/en/specials.html",
+    "/specials-archives.html": "/en/specials-archive.html"
+  };
+  const englishHref = staticEnglishPages[window.location.pathname]
+    ? new URL(staticEnglishPages[window.location.pathname], window.location.origin).href
+    : enUrl.href;
+  [
+    ["fr-CA", frUrl.href],
+    ["en-CA", englishHref],
+    ["x-default", frUrl.href]
+  ].forEach(([hreflang, href]) => {
+    let link = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "alternate";
+      link.hreflang = hreflang;
+      document.head.append(link);
+    }
+    link.href = href;
+  });
+}
 
 if (language === "en") {
   document.documentElement.lang = "en-CA";
@@ -830,6 +853,43 @@ if (language === "en") {
 languageButtons.forEach((button) => {
   button.setAttribute("aria-pressed", String(button.dataset.language === language));
   button.addEventListener("click", () => {
+    const englishToFrench = {
+      "index.html": "../index.html",
+      "about.html": "../a-propos.html",
+      "bakery.html": "../boulangerie.html",
+      "butcher.html": "../service-boucherie.html",
+      "catering.html": "../service-traiteur.html",
+      "contact.html": "../contact.html",
+      "deli.html": "../charcuterie-fromage.html",
+      "delivery.html": "../livraison.html",
+      "prepared-meals.html": "../pret-a-manger.html",
+      "produce.html": "../fruits-legumes.html",
+      "specials.html": "../speciaux-hebdomadaires.html",
+      "specials-archive.html": "../specials-archives.html"
+    };
+    const frenchToEnglish = {
+      "index.html": "index.html",
+      "a-propos.html": "about.html",
+      "boulangerie.html": "bakery.html",
+      "service-boucherie.html": "butcher.html",
+      "charcuterie-fromage.html": "deli.html",
+      "service-traiteur.html": "catering.html",
+      "contact.html": "contact.html",
+      "fruits-legumes.html": "produce.html",
+      "livraison.html": "delivery.html",
+      "pret-a-manger.html": "prepared-meals.html",
+      "speciaux-hebdomadaires.html": "specials.html",
+      "specials-archives.html": "specials-archive.html"
+    };
+    const page = window.location.pathname.split("/").pop() || "index.html";
+    if (button.dataset.language === "fr" && isStaticEnglishPage && englishToFrench[page]) {
+      window.location.assign(englishToFrench[page]);
+      return;
+    }
+    if (button.dataset.language === "en" && !isStaticEnglishPage) {
+      window.location.assign(`/en/${frenchToEnglish[page] || "index.html"}`);
+      return;
+    }
     const url = new URL(window.location.href);
     url.searchParams.set("lang", button.dataset.language);
     window.location.assign(url);
@@ -838,7 +898,7 @@ languageButtons.forEach((button) => {
 
 if (language === "en") {
   const faq = document.querySelector("#faq");
-  if (faq) {
+  if (faq && !isStaticEnglishPage) {
     const faqSchema = document.createElement("script");
     faqSchema.type = "application/ld+json";
     faqSchema.textContent = JSON.stringify({
@@ -846,7 +906,7 @@ if (language === "en") {
       "@type": "FAQPage",
       "mainEntity": [
         {"@type":"Question","name":"What are Marché Laflamme's opening hours?","acceptedAnswer":{"@type":"Answer","text":"The confirmed hours are Monday to Sunday, 8 a.m. to 10 p.m., at 126 rue Principale in Gatineau's Aylmer sector. Holiday hours must be confirmed by phone."}},
-        {"@type":"Question","name":"Do you deliver groceries in Aylmer, and what is the fee?","acceptedAnswer":{"@type":"Answer","text":"Delivery is confirmed within a 5 km radius around 126 rue Principale. It is free for orders over $50. Call to confirm other amounts and time slots."}},
+        {"@type":"Question","name":"Do you deliver groceries in Aylmer, and what is the fee?","acceptedAnswer":{"@type":"Answer","text":"The market advertises delivery within a 5 km radius. The flyer advertises free delivery Monday to Friday with a minimum $50 in-store purchase. Call to confirm eligibility, fees and terms for other orders."}},
         {"@type":"Question","name":"How much notice is needed for a cake, platter or custom meat cut?","acceptedAnswer":{"@type":"Answer","text":"Custom cakes: 24 hours. Custom butcher cuts: 24 hours or one day. Fruit and vegetable platters: at least 48 hours. Catering notice must be confirmed."}},
         {"@type":"Question","name":"Can an edible image be added to a cake?","acceptedAnswer":{"@type":"Answer","text":"Yes. Edible cake images are advertised for $10. Confirm availability and preparation time."}},
         {"@type":"Question","name":"Are counter meals offered in individual or family portions?","acceptedAnswer":{"@type":"Answer","text":"Some prepared meals are offered in individual or family portions. Confirm portions and sides with the market."}},
@@ -859,7 +919,7 @@ if (language === "en") {
     });
     faq.append(faqSchema);
   }
-  document.querySelectorAll('a[href]').forEach((link) => {
+  if (!isStaticEnglishPage) document.querySelectorAll('a[href]').forEach((link) => {
     const url = new URL(link.href, window.location.href);
     if (url.protocol === window.location.protocol
         && url.origin === window.location.origin

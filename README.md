@@ -41,7 +41,7 @@ Les documents Word et captures d’écran de travail sont exclus du dépôt par 
 
 ## Google Analytics
 
-Les douze pages de contenu du site chargent la balise GA4 `G-Y2R6YHKQKH` dans leur `<head>`, juste après la déclaration UTF-8. La page de préparation reste sans suivi; `service-gateaux.html` redirige immédiatement vers la Boulangerie, où la visite est mesurée. Aucun conteneur Google Tag Manager n'est nécessaire. Google Signals et la personnalisation publicitaire sont désactivés.
+Les pages de contenu du site chargent la balise GA4 `G-Y2R6YHKQKH` dans leur `<head>`, juste après la déclaration UTF-8. La page de préparation reste sans suivi; `service-gateaux.html` redirige immédiatement vers la Boulangerie, où la visite est mesurée. Aucun conteneur Google Tag Manager n'est nécessaire. Google Signals et la personnalisation publicitaire sont désactivés.
 
 Après publication, ouvrez le site sans bloqueur de suivi, puis utilisez **Test installation** dans les instructions de la balise et le rapport **Temps réel** de Google Analytics. Le suivi peut être bloqué par le navigateur; l'absence de visite mesurée ne prouve donc pas l'absence de visite réelle. Les rapports ne permettent pas d'identifier le propriétaire.
 
@@ -98,6 +98,14 @@ Les raccourcis de l'en-tête utilisent un dégradé crème et lin avec une bordu
 En Boulangerie, la carte « Créez le gâteau parfait pour chaque occasion » est un lien entier vers `#gateaux` (formats et prix), avec la même interaction que la carte Cupcakes : soulèvement, halo, flèche et focus clavier. Le bouton rouge interne est remplacé par la flèche, sans liens imbriqués.
 
 Les deux liens « Préparer une demande » du Traiteur utilisent la variante compacte `bento-action` : fond crème, flèche ronde bordeaux et interactions des cartes, en conservant le parcours `?service=traiteur#demande`.
+
+### Circulaire et pages anglaises statiques
+
+La transcription de l’édition du 3 au 9 décembre 2026 est conservée dans `specials.json` et affichée directement dans le HTML de l’accueil et des pages de spéciaux; JavaScript améliore les filtres, les cartes et le JSON-LD `ItemList`, mais ne doit pas être requis pour lire les offres. L’affiche officielle ne montre pas le prix de la courgette verte : gardez cette mention explicite et ne déduisez pas de montant. Les offres et le JSON-LD indiquent les dates de validité; remplacez-les dans les pages françaises et anglaises avec la prochaine circulaire plutôt que de présenter ces tarifs comme permanents.
+
+Avant de remplacer une édition, archivez le JSON précédent sous `specials-archive/` et ajoutez ses prix à `specials-archives.html` et `en/specials-archive.html`, clairement marqués comme expirés. Le pied de l’affiche actuelle annonce la livraison gratuite du lundi au vendredi pour un achat minimum de 50 $ effectué en magasin et autorise des limites de quantité. N’étendez pas cette offre aux commandes par téléphone ou Laflamme Express sans confirmation distincte du marché.
+
+Les pages anglaises destinées à l’indexation sont des documents HTML autonomes dans `en/` (accueil, contact, livraison, traiteur, boulangerie, histoire et spéciaux). Conservez leurs titres, descriptions, canonicals et liens `hreflang` statiques et réciproques. `app.js` adapte les liens partagés pour rester dans les pages anglaises; les textes essentiels, heures et coordonnées doivent rester présents dans le HTML sans JavaScript.
 
 Les autres actions anciennement rouges (`button--red`, nom conservé pour compatibilité) reprennent ce style dans toute la feuille partagée, y compris les boutons de simulation. Le panneau Tally utilise la même présentation avec un indicateur plus/moins natif; la fiche de préparation adapte également ses boutons d'action dans sa feuille séparée, sans modifier l'impression. Les états de langue sélectionnée et les petits accents bordeaux restent distincts des appels à l'action.
 

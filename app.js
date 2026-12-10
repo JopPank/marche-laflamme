@@ -1,12 +1,13 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#navigation");
+const isEnglishSite = location.pathname.startsWith("/en/");
 
 const chatStyles = document.createElement("link");
 chatStyles.rel = "stylesheet";
-chatStyles.href = "./chat.css";
+chatStyles.href = `${isEnglishSite ? "../" : "./"}chat.css`;
 document.head.append(chatStyles);
 const chatScript = document.createElement("script");
-chatScript.src = "./chat.js?v=20261130-followup";
+chatScript.src = `${isEnglishSite ? "../" : "./"}chat.js?v=20261209-static-english`;
 document.head.append(chatScript);
 
 const demoFormLoader = document.querySelector(".demo-form-loader");
@@ -34,27 +35,51 @@ const pageLinks = [
   ["contact.html", "Nous joindre"],
 ];
 const currentPage = decodeURIComponent(location.pathname).split("/").pop() || "index.html";
-const pageLink = ([file, label]) =>
-  `<a href="./${file}"${file === currentPage ? ' aria-current="page"' : ""}>${label}</a>`;
+const englishTargets = {
+  "index.html": "index.html",
+  "service-boucherie.html": "butcher.html",
+  "charcuterie-fromage.html": "deli.html",
+  "fruits-legumes.html": "produce.html",
+  "boulangerie.html": "bakery.html",
+  "service-traiteur.html": "catering.html",
+  "pret-a-manger.html": "prepared-meals.html",
+  "speciaux-hebdomadaires.html": "specials.html",
+  "livraison.html": "delivery.html",
+  "a-propos.html": "about.html",
+  "contact.html": "contact.html"
+};
+const linkTarget = (file) => {
+  if (!isEnglishSite) return file;
+  const [base, ...anchors] = file.split("#");
+  const target = englishTargets[base] || "index.html";
+  if (target.includes("#") || !anchors.length || base === "livraison.html" || base === "boulangerie.html") return target;
+  return `${target}#${base === "index.html" ? "departments" : anchors.join("#")}`;
+};
+const pageLink = ([file, label]) => {
+  const target = linkTarget(file);
+  const targetPage = target.split("#")[0];
+  const current = !target.includes("#") && targetPage === currentPage;
+  return `<a href="./${target}"${current ? ' aria-current="page"' : ""}>${label}</a>`;
+};
 
 const headerActions = document.createElement("div");
 headerActions.className = "header-actions";
 headerActions.innerHTML = `
-  <a class="header-action header-action--specials" href="./${pageLinks[7][0]}"${currentPage === pageLinks[7][0] ? ' aria-current="page"' : ""}>
+  <a class="header-action header-action--specials" href="./${linkTarget(pageLinks[7][0])}"${currentPage === linkTarget(pageLinks[7][0]) ? ' aria-current="page"' : ""}>
     <span class="header-action__icon" aria-hidden="true">✦</span>
     <span class="header-action__copy">
       <span class="header-action__title">Circulaire de la semaine</span>
       <span class="header-action__subtitle">Voir les spéciaux <span aria-hidden="true">↗</span></span>
     </span>
   </a>
-  <a class="header-action header-action--delivery" href="./${pageLinks[8][0]}"${currentPage === pageLinks[8][0] ? ' aria-current="page"' : ""}>
+  <a class="header-action header-action--delivery" href="./${linkTarget(pageLinks[8][0])}"${currentPage === linkTarget(pageLinks[8][0]) ? ' aria-current="page"' : ""}>
     <span class="header-action__icon" aria-hidden="true">↗</span>
     <span class="header-action__copy">
       <span class="header-action__title">Livraison et cueillette</span>
       <span class="header-action__subtitle">Voir les options</span>
     </span>
   </a>
-  <a class="header-action header-action--express" href="./livraison.html#commande">
+  <a class="header-action header-action--express" href="./${linkTarget("livraison.html")}${isEnglishSite ? "" : "#commande"}">
     <span class="header-action__icon" aria-hidden="true">▣</span>
     <span class="header-action__copy">
       <span class="header-action__title">Laflamme Express</span>
@@ -156,12 +181,12 @@ contactFooter.innerHTML = `
     </div>
   </div>
   <div class="container visit__more">
-    <a href="./contact.html">Coordonnées, carte et renseignements ↗</a>
-    <a href="./a-propos.html">Découvrir notre histoire</a>
+    <a href="./${linkTarget("contact.html")}">Coordonnées, carte et renseignements ↗</a>
+    <a href="./${linkTarget("a-propos.html")}">Découvrir notre histoire</a>
     <a href="https://maps.google.com/?q=March%C3%A9+Laflamme+126+rue+Principale+Gatineau" target="_blank" rel="noopener noreferrer">Consulter les avis clients sur Google ↗</a>
   </div>
 `;
-footer.prepend(contactFooter);
+if (!footer.querySelector("[data-static-contact]")) footer.prepend(contactFooter);
 
 const directory = document.createElement("nav");
 directory.className = "container footer-directory";

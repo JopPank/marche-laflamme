@@ -3,7 +3,7 @@
   const flyer = document.querySelector("#weekly-flyer");
   if (!preview && !flyer) return;
 
-  const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "fr";
+  const lang = new URLSearchParams(location.search).get("lang") === "en" || location.pathname.startsWith("/en/") ? "en" : "fr";
   const text = (fr, en) => lang === "en" ? en : fr;
   const categories = {
     butcher: text("Boucherie", "Butcher"),
@@ -40,7 +40,35 @@
     : today() > data.end
       ? text("Édition terminée — ces prix ne sont plus en vigueur.", "Past edition — these prices are no longer in effect.")
       : text("Édition datée — vérifiez les disponibilités et conditions auprès du marché.", "Dated edition — check availability and conditions with the store.");
-  const flyerUrl = `./speciaux-hebdomadaires.html${lang === "en" ? "?lang=en" : ""}`;
+  const flyerUrl = lang === "en" && location.pathname.startsWith("/en/")
+    ? "./specials.html"
+    : `./speciaux-hebdomadaires.html${lang === "en" ? "?lang=en" : ""}`;
+
+  function updateOfferSchema(data) {
+    const schema = document.querySelector("#weekly-offers-schema");
+    if (!schema) return;
+    schema.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": `${text("Spéciaux hebdomadaires", "Weekly specials")} — ${dateLabel(data)}`,
+      "itemListElement": data.items.map((item, index) => {
+        const offer = {
+          "@type": "Offer",
+          "name": item.name[lang],
+          "validFrom": data.start,
+          "validThrough": data.end,
+          "seller": {"@id": "https://marchelaflamme.jopism.com/#store"}
+        };
+        if (item.priceValue !== null) {
+          offer.price = item.priceValue;
+          offer.priceCurrency = "CAD";
+        }
+        const description = [item.price[lang], item.detail?.[lang]].filter(Boolean).join(" — ");
+        if (description) offer.description = description;
+        return {"@type": "ListItem", "position": index + 1, "item": offer};
+      })
+    });
+  }
 
   function productVisual(item, className) {
     const visual = make("div", className);
@@ -118,11 +146,11 @@
       filters.append(button);
     });
     const footnote = make("p", "weekly-flyer__footnote", text(
-      "Photos à titre illustratif. Prix, formats et conditions selon la circulaire; disponibilité à confirmer.",
-      "Photos are illustrative. Prices, sizes and conditions are per the flyer; availability must be confirmed."
+      "Cette circulaire annonce la livraison gratuite du lundi au vendredi pour un achat minimum de 50 $ effectué en magasin. Le marché se réserve le droit de limiter les quantités. Prix, disponibilités et autres conditions à confirmer.",
+      "This flyer advertises free delivery Monday to Friday with a minimum $50 in-store purchase. The store reserves the right to limit quantities. Confirm prices, availability and other terms."
     ));
     const socialLink = link(text("Créer une carte sociale ↗", "Create a social card ↗"),
-      `./speciaux-hebdomadaires.html?view=social${lang === "en" ? "&lang=en" : ""}`, "text-link text-link--red");
+      `${flyerUrl.split("?")[0]}?view=social${lang === "en" ? "&lang=en" : ""}`, "text-link text-link--red");
     flyer.replaceChildren(heading, notice, filters, grid, footnote, socialLink);
     render("all");
   }
@@ -167,7 +195,7 @@
     return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
   }
 
-  fetch("./specials.json")
+  fetch(`${location.pathname.startsWith("/en/") ? "../" : "./"}specials.json`)
     .then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.json();
@@ -178,41 +206,24 @@
           new Set(data.items.map((item) => item?.id)).size !== data.items.length ||
           data.items.some((item) => !item || !item.id || !Object.hasOwn(categories, item.category) ||
             !item.name?.fr || !item.name?.en || !item.price?.fr || !item.price?.en ||
-            (item.detail && (!item.detail.fr || !item.detail.en)))) {
+            (item.detail && (!item.detail.fr || !item.detail.en)) ||
+            (item.priceValue !== null && (!Number.isFinite(item.priceValue) || item.priceValue < 0)))) {
         throw new Error("Invalid specials data");
       }
+      updateOfferSchema(data);
       if (preview) showPreview(data);
       if (flyer) {
         if (new URLSearchParams(location.search).get("view") === "social") showSocial(data);
         else showFlyer(data);
       }
-      const offerScript = document.createElement("script");
-      offerScript.type = "application/ld+json";
-      offerScript.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": "Spéciaux de la semaine — Marché Laflamme",
-        "itemListElement": data.items.map((item, index) => {
-          const offer = {
-            "@type": "Offer",
-            "name": item.name.fr,
-            "price": item.price.fr.replace(/[^\d,.]/g, "").replace(",", "."),
-            "priceCurrency": "CAD",
-            "validFrom": data.start,
-            "validThrough": data.end,
-            "seller": {"@id": "https://marchelaflamme.jopism.com/#store"}
-          };
-          return {"@type": "ListItem", "position": index + 1, "item": offer};
-        })
-      });
-      document.head.append(offerScript);
     })
     .catch((error) => {
       console.error("Could not load weekly specials:", error);
       const container = flyer || preview;
-      container.replaceChildren(make("p", "weekly-flyer__notice", text(
+      const notice = make("p", "weekly-flyer__notice", text(
         "Impossible de charger les offres. Consultez la circulaire officielle.",
         "Could not load the offers. Please consult the official flyer."
-      )), link(text("Voir la circulaire officielle ↗", "View the official flyer ↗"), "https://marchelaflamme.com/speciaux-hebdomadaires/", "text-link text-link--red"));
+      ));
+      container.prepend(notice, link(text("Voir la circulaire officielle ↗", "View the official flyer ↗"), "https://marchelaflamme.com/speciaux-hebdomadaires/", "text-link text-link--red"));
     });
 })();
