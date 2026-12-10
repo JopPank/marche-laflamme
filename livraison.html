@@ -22,6 +22,24 @@
     <link rel="stylesheet" href="./styles.css?v=20261028-document-updates">
     <script src="./app.js" defer></script>
     <script src="./language.js" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Livraison locale Marché Laflamme",
+      "provider": {"@id":"https://marchelaflamme.jopism.com/#store"},
+      "areaServed": {
+        "@type":"GeoCircle",
+        "geoMidpoint":{"@type":"GeoCoordinates","latitude":45.3969,"longitude":-75.8453},
+        "geoRadius":"5000"
+      },
+      "offers": {
+        "@type":"Offer",
+        "description":"Livraison gratuite pour les commandes de plus de 50 $. Confirmer les autres montants et modalités.",
+        "priceCurrency":"CAD"
+      }
+    }
+    </script>
   </head>
   <body class="service-page">
     <a class="skip-link" href="#contenu">Passer au contenu</a>
@@ -47,13 +65,13 @@
             <h3>Livraison <em>& cueillette.</em></h3>
           </div>
           <article class="butchery-card bento-card"><h3>Option 1 : Venez en magasin</h3><p>Venez en magasin, sélectionnez vos articles et nous vous les livrerons gratuitement à votre domicile (pour les commandes de plus de 50$).</p></article>
-          <article class="butchery-card bento-card"><h3>Livraison à Domicile</h3><p>Commandez par téléphone ou avec Laflamme Express pour une livraison dans le rayon annoncé de 5 km. Frais publiés : 6 $ pour une commande de plus de 50 $; 8 $ pour une commande de moins de 50 $.</p></article>
+          <article class="butchery-card bento-card"><h3>Livraison à domicile</h3><p>Commandez par téléphone ou avec Laflamme Express pour une livraison dans le rayon confirmé de 5 km. La livraison est gratuite pour les commandes de plus de 50 $; confirmez le tarif des commandes de 50 $ ou moins avec le marché.</p></article>
           <a class="bento-card delivery-bento__express" href="#commande">
             <div><p class="eyebrow">Laflamme Express</p><h3><span>Votre liste.</span> <em>On s’en occupe.</em></h3><span class="text-link">Découvrir Laflamme Express</span></div>
             <span class="bento-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
-        <div class="butchery-ready"><div><h2>Avant de <em>commander.</em></h2><p>Le site officiel ne précise pas le tarif à exactement 50 $, les créneaux de livraison ni les frais de préparation des petites cueillettes. Confirmez ces détails avec l’équipe. Aucune livraison dans tout Gatineau n’est promise.</p></div><a class="button button--red" href="./contact.html">Nous joindre</a></div>
+        <div class="butchery-ready"><div><h2>Avant de <em>commander.</em></h2><p>La livraison est gratuite pour les commandes de plus de 50 $ dans le rayon confirmé de 5 km. Confirmez les commandes de 50 $ ou moins, les créneaux et les frais de préparation avec l’équipe. Aucune livraison dans tout Gatineau n’est promise.</p></div><a class="button button--red" href="./contact.html">Nous joindre</a></div>
         <p class="service-footnote">Conditions consultées le 25 octobre 2026. <a href="https://marchelaflamme.com/livraison-a-domicile/" target="_blank" rel="noopener noreferrer">Consulter la page officielle</a></p>
       </div></section>
       <section class="order section-pad" id="commande" aria-labelledby="order-title">

@@ -2,14 +2,14 @@
 export const answers = {
   hours: {
     topic: "Regular opening hours, open today or now, holidays",
-    fr: "Les heures affichées sont de 8 h à 22 h tous les jours. Les heures des jours fériés peuvent varier : appelez pour confirmer.",
-    en: "The posted hours are 8 a.m. to 10 p.m. every day. Holiday hours may vary: please call to confirm.",
+    fr: "Les heures confirmées sont de 8 h à 22 h tous les jours. Les heures des jours fériés doivent être confirmées : appelez avant de visiter.",
+    en: "The confirmed hours are 8 a.m. to 10 p.m. every day. Holiday hours must be confirmed by phone before a visit.",
     path: "contact.html",
   },
   contact: {
     topic: "Store address, phone number, email, location",
-    fr: "Le marché se trouve au 126, rue Principale, Aylmer, Gatineau (Québec) J9H 3M4. Téléphone : (819) 684-4156. Courriel : info@marchelaflamme.com.",
-    en: "The market is at 126, rue Principale, Aylmer, Gatineau, Quebec J9H 3M4. Phone: (819) 684-4156. Email: info@marchelaflamme.com.",
+    fr: "Le marché se trouve au 126, rue Principale, Aylmer, Gatineau (Québec) J9H 3M4. Téléphone : (819) 684-4156. Courriel : direction@marchelaflamme.com.",
+    en: "The market is at 126, rue Principale, Aylmer, Gatineau, Quebec J9H 3M4. Phone: (819) 684-4156. Email: direction@marchelaflamme.com.",
     path: "contact.html",
   },
   cakes: {
@@ -26,8 +26,8 @@ export const answers = {
   },
   delivery: {
     topic: "Delivery area, pickup, delivery fees and conditions",
-    fr: "La livraison est annoncée dans un rayon de 5 km. Pour une commande par téléphone ou Laflamme Express, les frais affichés sont de 6 $ au-dessus de 50 $ et de 8 $ en dessous de 50 $. Pour les articles choisis en magasin, la livraison est annoncée gratuite au-dessus de 50 $. Le tarif à exactement 50 $ n’est pas précisé. Confirmez votre adresse et les modalités avec le marché. Laflamme Express sur ce site est une démonstration.",
-    en: "Delivery is advertised within a 5 km radius. For phone or Laflamme Express orders, the posted fee is $6 above $50 and $8 below $50. Delivery of items selected in store is advertised as free above $50. The fee at exactly $50 is not specified. Confirm your address and terms with the market. Laflamme Express on this site is a demonstration.",
+    fr: "La livraison est confirmée dans un rayon de 5 km. Elle est gratuite pour les commandes de plus de 50 $. Confirmez les commandes de 50 $ ou moins, les créneaux et les modalités avec le marché. Laflamme Express sur ce site est une démonstration.",
+    en: "Delivery is confirmed within a 5 km radius. It is free for orders over $50. Confirm orders of $50 or less, time slots and terms with the market. Laflamme Express on this site is a demonstration.",
     path: "livraison.html",
   },
   catering: {

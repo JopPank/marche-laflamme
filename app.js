@@ -126,10 +126,10 @@ contactFooter.innerHTML = `
         <div>
           <h3>Heures d’ouverture</h3>
           <p class="visit__hours-daily">Du lundi au dimanche</p>
-          <p class="visit__hours-caption">Horaire publié : 8 h à 22 h</p>
+          <p class="visit__hours-caption">Horaire confirmé : 8 h à 22 h</p>
         </div>
         <p class="visit__hours-time">8 h à 22 h</p>
-        <p class="visit__hours-note">Fêtes 2026 : 24 déc. à confirmer · 25 déc. fermé · 26 déc. à confirmer · 31 déc. à confirmer · 1er jan. fermé. Appelez pour confirmer.</p>
+        <p class="visit__hours-note">Horaires des jours fériés à confirmer; appelez avant votre visite.</p>
       </div>
     </div>
     <div class="visit__details">
@@ -255,3 +255,28 @@ spotlightCards.forEach((card) => {
   spotlightMedia.addEventListener("change", updateSpotlight);
   updateSpotlight();
 });
+
+const breadcrumbName = pageLinks.find(([file]) => file === currentPage)?.[1] || document.title;
+if (currentPage !== "index.html") {
+  const breadcrumbSchema = document.createElement("script");
+  breadcrumbSchema.type = "application/ld+json";
+  breadcrumbSchema.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://marchelaflamme.jopism.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": breadcrumbName,
+        "item": `https://marchelaflamme.jopism.com/${currentPage}`
+      }
+    ]
+  });
+  document.head.append(breadcrumbSchema);
+}

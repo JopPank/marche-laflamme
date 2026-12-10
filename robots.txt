@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marchelaflamme.jopism.com/sitemap.xml

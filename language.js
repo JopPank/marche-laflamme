@@ -1,4 +1,19 @@
 const english = {
+  "Réponses pratiques": "Practical answers",
+  "Questions": "Questions",
+  "fréquentes.": "and answers.",
+  "Quelles sont les heures d’ouverture du Marché Laflamme?": "What are Marché Laflamme's opening hours?",
+  "Les heures publiées actuellement sur le site sont du lundi au dimanche, de 8 h à 22 h, au 126, rue Principale à Gatineau (secteur Aylmer). Les heures des jours fériés peuvent varier; appelez pour confirmer.": "The confirmed hours are Monday to Sunday, 8 a.m. to 10 p.m., at 126 rue Principale in Gatineau's Aylmer sector. Holiday hours must be confirmed by phone.",
+  "Livrez-vous à domicile à Aylmer et quels sont les frais?": "Do you deliver groceries in Aylmer, and what is the fee?",
+  "Le service confirmé couvre un rayon de 5 km autour du magasin. La livraison est gratuite pour les commandes de plus de 50 $. Pour les autres montants, les créneaux et les modalités, appelez pour confirmer votre adresse.": "The confirmed service covers a 5 km radius around the store. Delivery is free for orders over $50. For other amounts, time slots and terms, call to confirm your address.",
+  "Combien de temps faut-il pour commander un gâteau, un plateau ou une coupe de viande?": "How much notice is needed for a cake, platter or custom meat cut?",
+  "Peut-on ajouter une image comestible à un gâteau?": "Can an edible image be added to a cake?",
+  "Les plats du comptoir sont-ils proposés en portions individuelles ou familiales?": "Are counter meals offered in individual or family portions?",
+  "Comment passer une commande?": "How do I place an order?",
+  "Le Marché Laflamme est-il une bannière IGA?": "Is Marché Laflamme an IGA banner store?",
+  "Y a-t-il du stationnement gratuit?": "Is parking free?",
+  "Quels modes de paiement acceptez-vous?": "What payment methods do you accept?",
+  "Où se trouve le marché?": "Where is the market located?",
   "Témoignages": "Testimonials",
   "Les mots": "Words",
   "de nos clients.": "from our customers.",
@@ -36,7 +51,7 @@ const english = {
   "options disponibles.": "options available.",
   "Vous pouvez commander à l’avance et venir récupérer votre commande au magasin ou nous la faire livrer directement à votre porte !": "You can order ahead and pick up your order at the store or have it delivered right to your door!",
   "Venez en magasin, sélectionnez vos articles et nous vous les livrerons gratuitement à votre domicile (pour les commandes de plus de 50$).": "Shop in store, select your items, and we will deliver them to your home free of charge (for orders over $50).",
-  "Commandez par téléphone ou avec Laflamme Express pour une livraison dans le rayon annoncé de 5 km. Frais publiés : 6 $ pour une commande de plus de 50 $; 8 $ pour une commande de moins de 50 $.": "Order by phone or with Laflamme Express for delivery within the advertised 5 km radius. Published fees: $6 for orders over $50; $8 for orders under $50.",
+  "Commandez par téléphone ou avec Laflamme Express pour une livraison dans le rayon confirmé de 5 km. La livraison est gratuite pour les commandes de plus de 50 $; confirmez le tarif des commandes de 50 $ ou moins avec le marché.": "Order by phone or with Laflamme Express for delivery within the confirmed 5 km radius. Delivery is free for orders over $50; confirm the fee for orders of $50 or less with the market.",
   "Nous offrons une grande variété de plats prêts à manger lorsque vous n’avez pas d’idées ou de temps pour vos repas! Nous préparons des sandwichs, pizzas et collations maison chaque jour.": "We offer a wide variety of ready-to-eat meals for when you are short on ideas or time. We prepare sandwiches, pizzas and homemade snacks every day.",
   "Nous offrons aussi une grande variété de plats cuisinés en magasin. Tous soigneusement préparés, ils vous feront rappeler les plats préparés chez vous, mais cela sans effort!": "We also offer a wide variety of prepared meals in store. Carefully made, they will remind you of home-cooked meals, without the effort!",
   "Camion de livraison du Marché Laflamme décoré de fruits et légumes": "Marché Laflamme delivery truck decorated with fruit and vegetables",
@@ -654,7 +669,7 @@ const english = {
   "Vous magasinez, le marché livre": "You shop, the market delivers",
   "Sélectionnez vos articles en magasin. La livraison est annoncée gratuite pour les commandes de plus de 50 $.": "Choose your items in-store. Delivery is advertised as free for orders over $50.",
   "Commande préparée et livrée": "Prepared and delivered orders",
-  "Commandez par téléphone. Frais publiés : 6 $ pour une commande de plus de 50 $; 8 $ pour une commande de moins de 50 $.": "Order by phone. Published fees: $6 for orders over $50; $8 for orders under $50.",
+  "Commandez par téléphone. Livraison gratuite pour les commandes de plus de 50 $.": "Order by phone. Delivery is free for orders over $50.",
   "Commande préparée pour cueillette": "Orders prepared for pickup",
   "Commandez à l’avance puis récupérez vos articles. La préparation est annoncée gratuite pour les commandes de plus de 50 $.": "Order ahead, then pick up your items. Preparation is advertised as free for orders over $50.",
   "Avant de": "Before",
@@ -763,6 +778,26 @@ const requestedLanguage = new URLSearchParams(window.location.search).get("lang"
 const language = requestedLanguage === "en" ? "en" : "fr";
 const languageButtons = document.querySelectorAll("[data-language]");
 
+const currentUrl = new URL(window.location.href);
+currentUrl.searchParams.delete("lang");
+const frUrl = new URL(currentUrl);
+const enUrl = new URL(currentUrl);
+enUrl.searchParams.set("lang", "en");
+[
+  ["fr-CA", frUrl.href],
+  ["en-CA", enUrl.href],
+  ["x-default", frUrl.href]
+].forEach(([hreflang, href]) => {
+  let link = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
+  if (!link) {
+    link = document.createElement("link");
+    link.rel = "alternate";
+    link.hreflang = hreflang;
+    document.head.append(link);
+  }
+  link.href = href;
+});
+
 if (language === "en") {
   document.documentElement.lang = "en-CA";
   document.title = english[document.title] || document.title;
@@ -802,6 +837,28 @@ languageButtons.forEach((button) => {
 });
 
 if (language === "en") {
+  const faq = document.querySelector("#faq");
+  if (faq) {
+    const faqSchema = document.createElement("script");
+    faqSchema.type = "application/ld+json";
+    faqSchema.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"What are Marché Laflamme's opening hours?","acceptedAnswer":{"@type":"Answer","text":"The confirmed hours are Monday to Sunday, 8 a.m. to 10 p.m., at 126 rue Principale in Gatineau's Aylmer sector. Holiday hours must be confirmed by phone."}},
+        {"@type":"Question","name":"Do you deliver groceries in Aylmer, and what is the fee?","acceptedAnswer":{"@type":"Answer","text":"Delivery is confirmed within a 5 km radius around 126 rue Principale. It is free for orders over $50. Call to confirm other amounts and time slots."}},
+        {"@type":"Question","name":"How much notice is needed for a cake, platter or custom meat cut?","acceptedAnswer":{"@type":"Answer","text":"Custom cakes: 24 hours. Custom butcher cuts: 24 hours or one day. Fruit and vegetable platters: at least 48 hours. Catering notice must be confirmed."}},
+        {"@type":"Question","name":"Can an edible image be added to a cake?","acceptedAnswer":{"@type":"Answer","text":"Yes. Edible cake images are advertised for $10. Confirm availability and preparation time."}},
+        {"@type":"Question","name":"Are counter meals offered in individual or family portions?","acceptedAnswer":{"@type":"Answer","text":"Some prepared meals are offered in individual or family portions. Confirm portions and sides with the market."}},
+        {"@type":"Question","name":"How do I place an order?","acceptedAnswer":{"@type":"Answer","text":"Call (819) 684-4156 or use the demo request forms. Real orders must be confirmed directly with the market."}},
+        {"@type":"Question","name":"Is Marché Laflamme an IGA banner store?","acceptedAnswer":{"@type":"Answer","text":"No. Founded in 1959 by Henri Laflamme, the store operated as IGA Laflamme until 1993 and became the independent Marché Laflamme."}},
+        {"@type":"Question","name":"Is parking free?","acceptedAnswer":{"@type":"Answer","text":"Customer parking is available free directly in front of the store."}},
+        {"@type":"Question","name":"What payment methods do you accept?","acceptedAnswer":{"@type":"Answer","text":"Cash, Interac debit, Visa and Mastercard are advertised."}},
+        {"@type":"Question","name":"Where is the market located?","acceptedAnswer":{"@type":"Answer","text":"126 rue Principale, Gatineau, Aylmer sector, Quebec J9H 3M4."}}
+      ]
+    });
+    faq.append(faqSchema);
+  }
   document.querySelectorAll('a[href]').forEach((link) => {
     const url = new URL(link.href, window.location.href);
     if (url.protocol === window.location.protocol
