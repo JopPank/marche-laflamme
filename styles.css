@@ -4814,6 +4814,46 @@ a.text-link[href^="#"]::after {
   outline-offset: 4px;
 }
 
+.faq-section {
+  background: #f4efe4;
+}
+
+.faq-list {
+  display: grid;
+  max-width: 900px;
+  gap: 10px;
+  margin: 24px auto 0;
+}
+
+.faq-list details {
+  border: 1px solid #ddd4c4;
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.faq-list summary {
+  cursor: pointer;
+  padding: 18px 20px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.faq-list details[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-list details > p,
+.faq-list details > ul {
+  margin: 0;
+  padding: 16px 20px 18px;
+  color: #55574f;
+  line-height: 1.65;
+}
+
+.faq-list details > ul {
+  padding-left: 42px;
+}
+
 @media (max-width: 900px) {
   .visit--footer .visit__inner {
     grid-template-columns: minmax(0, 1fr);

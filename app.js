@@ -126,16 +126,16 @@ contactFooter.innerHTML = `
         <div>
           <h3>Heures d’ouverture</h3>
           <p class="visit__hours-daily">Du lundi au dimanche</p>
-          <p class="visit__hours-caption">Chaque jour, pour vous</p>
+          <p class="visit__hours-caption">Horaire publié : 8 h à 22 h</p>
         </div>
         <p class="visit__hours-time">8 h à 22 h</p>
-        <p class="visit__hours-note">Les heures des jours fériés peuvent varier; appelez pour confirmer.</p>
+        <p class="visit__hours-note">Fêtes 2026 : 24 déc. à confirmer · 25 déc. fermé · 26 déc. à confirmer · 31 déc. à confirmer · 1er jan. fermé. Appelez pour confirmer.</p>
       </div>
     </div>
     <div class="visit__details">
       <div class="visit__detail">
         <span class="visit__label"><svg class="visit__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Adresse</span>
-        <a href="https://maps.google.com/?q=126+rue+Principale,+Aylmer,+QC" target="_blank" rel="noopener noreferrer">126, rue Principale<br>Aylmer (Québec)</a>
+        <a href="https://maps.google.com/?q=126+rue+Principale,+Aylmer,+QC" target="_blank" rel="noopener noreferrer">126, rue Principale<br>Gatineau (secteur Aylmer), QC J9H 3M4</a>
         <a href="https://maps.google.com/?q=March%C3%A9+Laflamme+126+rue+Principale+Gatineau" target="_blank" rel="noopener noreferrer">Itinéraire ↗</a>
       </div>
       <div class="visit__detail">
@@ -144,7 +144,7 @@ contactFooter.innerHTML = `
       </div>
       <div class="visit__detail">
         <span class="visit__label"><svg class="visit__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Courriel</span>
-        <a href="mailto:info@marchelaflamme.com">info@marchelaflamme.com</a>
+        <a href="mailto:direction@marchelaflamme.com">direction@marchelaflamme.com</a>
       </div>
       <div class="visit__detail">
         <span class="visit__label"><svg class="visit__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg>Suivez-nous</span>

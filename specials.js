@@ -186,6 +186,26 @@
         if (new URLSearchParams(location.search).get("view") === "social") showSocial(data);
         else showFlyer(data);
       }
+      const offerScript = document.createElement("script");
+      offerScript.type = "application/ld+json";
+      offerScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Spéciaux de la semaine — Marché Laflamme",
+        "itemListElement": data.items.map((item, index) => {
+          const offer = {
+            "@type": "Offer",
+            "name": item.name.fr,
+            "price": item.price.fr.replace(/[^\d,.]/g, "").replace(",", "."),
+            "priceCurrency": "CAD",
+            "validFrom": data.start,
+            "validThrough": data.end,
+            "seller": {"@id": "https://marchelaflamme.jopism.com/#store"}
+          };
+          return {"@type": "ListItem", "position": index + 1, "item": offer};
+        })
+      });
+      document.head.append(offerScript);
     })
     .catch((error) => {
       console.error("Could not load weekly specials:", error);
