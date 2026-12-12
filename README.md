@@ -101,7 +101,7 @@ Les deux liens « Préparer une demande » du Traiteur utilisent la variante com
 
 ### Circulaire et pages anglaises statiques
 
-La transcription de l’édition du 3 au 9 décembre 2026 est conservée dans `specials.json` et affichée directement dans le HTML de l’accueil et des pages de spéciaux; JavaScript améliore les filtres, les cartes et le JSON-LD `ItemList`, mais ne doit pas être requis pour lire les offres. L’affiche officielle ne montre pas le prix de la courgette verte : gardez cette mention explicite et ne déduisez pas de montant. Les offres et le JSON-LD indiquent les dates de validité; remplacez-les dans les pages françaises et anglaises avec la prochaine circulaire plutôt que de présenter ces tarifs comme permanents.
+La transcription de l’édition du 10 au 16 décembre 2026 est conservée dans `specials.json` et affichée directement dans le HTML de l’accueil et des pages de spéciaux; JavaScript améliore les filtres, les cartes et le JSON-LD `ItemList`, mais ne doit pas être requis pour lire les offres. Les offres et le JSON-LD indiquent les dates de validité; remplacez-les dans les pages françaises et anglaises avec la prochaine circulaire plutôt que de présenter ces tarifs comme permanents.
 
 Avant de remplacer une édition, archivez le JSON précédent sous `specials-archive/` et ajoutez ses prix à `specials-archives.html` et `en/specials-archive.html`, clairement marqués comme expirés. Le pied de l’affiche actuelle annonce la livraison gratuite du lundi au vendredi pour un achat minimum de 50 $ effectué en magasin et autorise des limites de quantité. N’étendez pas cette offre aux commandes par téléphone ou Laflamme Express sans confirmation distincte du marché.
 
@@ -123,7 +123,7 @@ La section **Circulaire et promotions / Les spéciaux de la semaine** apparaît 
 
 ### Circulaire structurée
 
-L'accueil et `speciaux-hebdomadaires.html` chargent `specials.json`. L'édition du **26 novembre au 2 décembre 2026** est transcrite de l'image fournie; les conditions et disponibilités doivent être confirmées par le marché. L'interface signale les éditions à venir et terminées selon la date à Aylmer, sans les présenter comme des prix actuels. La page officielle reste la référence. La circulaire est uniquement consultative : aucun ajout à une liste ni bouton de commande. Laflamme Express reste une démonstration séparée.
+L'accueil et `speciaux-hebdomadaires.html` chargent `specials.json`. L'édition du **10 au 16 décembre 2026** est transcrite de l'image fournie; les éditions précédentes sont conservées dans `specials-archive/` et dans les pages d'archives. Les conditions et disponibilités doivent être confirmées par le marché. L'interface signale les éditions à venir et terminées selon la date à Aylmer, sans les présenter comme des prix actuels. La page officielle reste la référence. La circulaire est uniquement consultative : aucun ajout à une liste ni bouton de commande. Laflamme Express reste une démonstration séparée.
 
 Pour chaque édition :
 1. Obtenir et vérifier la liste du marché, y compris les dates, les unités, les formats, les conditions et les traductions. Ne pas inventer d'information manquante.
