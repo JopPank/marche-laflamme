@@ -75,7 +75,7 @@
     visual.setAttribute("aria-hidden", "true");
     if (item.image) {
       const image = make("img", "");
-      image.src = item.image;
+      image.src = new URL(item.image, new URL(location.pathname.startsWith("/en/") ? "../" : "./", location.href)).href;
       image.alt = "";
       image.loading = "lazy";
       visual.append(image);

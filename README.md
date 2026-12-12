@@ -55,7 +55,7 @@ Les images des cartes de fromages, traiteur et gâteaux de l'accueil sont servie
 
 Sur l'accueil, la feuille Google Fonts est préchargée puis appliquée sans bloquer le premier rendu; les polices de remplacement et `display=swap` restent en place, avec une feuille de style de secours sans JavaScript.
 
-Les photos locales des spéciaux sont illustratives et ne représentent pas nécessairement les marques annoncées. Les offres sans photo affichent leur catégorie.
+Les images de l’édition du 10 au 16 décembre sont recadrées de la circulaire fournie; leur qualité dépend de la résolution de la source. Les photos locales sont illustratives et ne représentent pas nécessairement les marques annoncées. Les offres sans photo affichent leur catégorie.
 
 Photos utilisées sous la [licence Pexels](https://www.pexels.com/license/), avec recadrage et compression :
 - [Jambon tranché, photo 5491281](https://www.pexels.com/photo/sliced-ham-on-brown-wooden-board-5491281/).
@@ -127,7 +127,7 @@ L'accueil et `speciaux-hebdomadaires.html` chargent `specials.json`. L'édition 
 
 Pour chaque édition :
 1. Obtenir et vérifier la liste du marché, y compris les dates, les unités, les formats, les conditions et les traductions. Ne pas inventer d'information manquante.
-2. Remplacer les dates ISO `start` et `end` et le tableau `items` dans `specials.json`. Chaque article a un `id` unique, une catégorie (`butcher`, `produce`, `deli` ou `grocery`), les noms et prix `fr` et `en`, et facultativement `detail` bilingue, `image` (chemin local) et `hero: true`. Utiliser jusqu'à cinq vedettes pour la carte sociale; l'accueil affiche jusqu'à trois vedettes, d'abord celles avec photo. Les photos doivent être autorisées et illustratives; les autres cartes affichent leur catégorie.
+2. Remplacer les dates ISO `start` et `end` et le tableau `items` dans `specials.json`. Chaque article a un `id` unique, une catégorie (`butcher`, `produce`, `deli` ou `grocery`), les noms et prix `fr` et `en`, et facultativement `detail` bilingue, `image` (chemin local relatif à la racine du site, par exemple `./assets/produit.jpg`) et `hero: true`. Utiliser jusqu'à cinq vedettes pour la carte sociale; l'accueil affiche jusqu'à trois vedettes, d'abord celles avec photo. Les photos doivent être autorisées et illustratives; les autres cartes affichent leur catégorie.
 3. Vérifier l'accueil, la page et ses filtres en FR et EN sur mobile, ainsi que la carte sociale (`?view=social`), puis publier les fichiers sur l'hébergement configuré. Le visuel carré peut être capturé ou imprimé; sur un écran suffisamment large et à 100 % de zoom, il mesure 1080 × 1080 pixels CSS. Sa légende bilingue est modifiable et copiable. Vérifier le texte et les conditions avant toute publication.
 
 Un outil d'IA peut aider à transcrire une liste en reprenant exactement la structure de `specials.json` : demander les deux langues, les unités et dates ISO, et de signaler toute valeur illisible plutôt que de l'inventer. Toujours comparer le résultat à la source. Il n'y a pas de synchronisation automatique, d'envoi sur les réseaux sociaux ni d'intégration Canva.
