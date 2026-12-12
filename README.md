@@ -55,7 +55,7 @@ Les images des cartes de fromages, traiteur et gâteaux de l'accueil sont servie
 
 Sur l'accueil, la feuille Google Fonts est préchargée puis appliquée sans bloquer le premier rendu; les polices de remplacement et `display=swap` restent en place, avec une feuille de style de secours sans JavaScript.
 
-Les images de l’édition du 10 au 16 décembre sont recadrées de la circulaire fournie; leur qualité dépend de la résolution de la source. Les photos locales sont illustratives et ne représentent pas nécessairement les marques annoncées. Les offres sans photo affichent leur catégorie.
+Les photos locales des spéciaux sont illustratives et ne représentent pas nécessairement les marques annoncées. Les offres sans photo affichent leur catégorie.
 
 Photos utilisées sous la [licence Pexels](https://www.pexels.com/license/), avec recadrage et compression :
 - [Jambon tranché, photo 5491281](https://www.pexels.com/photo/sliced-ham-on-brown-wooden-board-5491281/).
@@ -101,7 +101,7 @@ Les deux liens « Préparer une demande » du Traiteur utilisent la variante com
 
 ### Circulaire et pages anglaises statiques
 
-La transcription de l’édition du 10 au 16 décembre 2026 est conservée dans `specials.json` et affichée directement dans le HTML de l’accueil et des pages de spéciaux; JavaScript améliore les filtres, les cartes et le JSON-LD `ItemList`, mais ne doit pas être requis pour lire les offres. Les offres et le JSON-LD indiquent les dates de validité; remplacez-les dans les pages françaises et anglaises avec la prochaine circulaire plutôt que de présenter ces tarifs comme permanents.
+La transcription de l’édition du 3 au 9 décembre 2026 est conservée dans `specials.json` et affichée directement dans le HTML de l’accueil et des pages de spéciaux; JavaScript améliore les filtres, les cartes et le JSON-LD `ItemList`, mais ne doit pas être requis pour lire les offres. L’affiche officielle ne montre pas le prix de la courgette verte : gardez cette mention explicite et ne déduisez pas de montant. Les offres et le JSON-LD indiquent les dates de validité; remplacez-les dans les pages françaises et anglaises avec la prochaine circulaire plutôt que de présenter ces tarifs comme permanents.
 
 Avant de remplacer une édition, archivez le JSON précédent sous `specials-archive/` et ajoutez ses prix à `specials-archives.html` et `en/specials-archive.html`, clairement marqués comme expirés. Le pied de l’affiche actuelle annonce la livraison gratuite du lundi au vendredi pour un achat minimum de 50 $ effectué en magasin et autorise des limites de quantité. N’étendez pas cette offre aux commandes par téléphone ou Laflamme Express sans confirmation distincte du marché.
 
@@ -123,11 +123,11 @@ La section **Circulaire et promotions / Les spéciaux de la semaine** apparaît 
 
 ### Circulaire structurée
 
-L'accueil et `speciaux-hebdomadaires.html` chargent `specials.json`. L'édition du **10 au 16 décembre 2026** est transcrite de l'image fournie; les éditions précédentes sont conservées dans `specials-archive/` et dans les pages d'archives. Les conditions et disponibilités doivent être confirmées par le marché. L'interface signale les éditions à venir et terminées selon la date à Aylmer, sans les présenter comme des prix actuels. La page officielle reste la référence. La circulaire est uniquement consultative : aucun ajout à une liste ni bouton de commande. Laflamme Express reste une démonstration séparée.
+L'accueil et `speciaux-hebdomadaires.html` chargent `specials.json`. L'édition du **26 novembre au 2 décembre 2026** est transcrite de l'image fournie; les conditions et disponibilités doivent être confirmées par le marché. L'interface signale les éditions à venir et terminées selon la date à Aylmer, sans les présenter comme des prix actuels. La page officielle reste la référence. La circulaire est uniquement consultative : aucun ajout à une liste ni bouton de commande. Laflamme Express reste une démonstration séparée.
 
 Pour chaque édition :
 1. Obtenir et vérifier la liste du marché, y compris les dates, les unités, les formats, les conditions et les traductions. Ne pas inventer d'information manquante.
-2. Remplacer les dates ISO `start` et `end` et le tableau `items` dans `specials.json`. Chaque article a un `id` unique, une catégorie (`butcher`, `produce`, `deli` ou `grocery`), les noms et prix `fr` et `en`, et facultativement `detail` bilingue, `image` (chemin local relatif à la racine du site, par exemple `./assets/produit.jpg`) et `hero: true`. Utiliser jusqu'à cinq vedettes pour la carte sociale; l'accueil affiche jusqu'à trois vedettes, d'abord celles avec photo. Les photos doivent être autorisées et illustratives; les autres cartes affichent leur catégorie.
+2. Remplacer les dates ISO `start` et `end` et le tableau `items` dans `specials.json`. Chaque article a un `id` unique, une catégorie (`butcher`, `produce`, `deli` ou `grocery`), les noms et prix `fr` et `en`, et facultativement `detail` bilingue, `image` (chemin local) et `hero: true`. Utiliser jusqu'à cinq vedettes pour la carte sociale; l'accueil affiche jusqu'à trois vedettes, d'abord celles avec photo. Les photos doivent être autorisées et illustratives; les autres cartes affichent leur catégorie.
 3. Vérifier l'accueil, la page et ses filtres en FR et EN sur mobile, ainsi que la carte sociale (`?view=social`), puis publier les fichiers sur l'hébergement configuré. Le visuel carré peut être capturé ou imprimé; sur un écran suffisamment large et à 100 % de zoom, il mesure 1080 × 1080 pixels CSS. Sa légende bilingue est modifiable et copiable. Vérifier le texte et les conditions avant toute publication.
 
 Un outil d'IA peut aider à transcrire une liste en reprenant exactement la structure de `specials.json` : demander les deux langues, les unités et dates ISO, et de signaler toute valeur illisible plutôt que de l'inventer. Toujours comparer le résultat à la source. Il n'y a pas de synchronisation automatique, d'envoi sur les réseaux sociaux ni d'intégration Canva.

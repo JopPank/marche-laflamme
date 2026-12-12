@@ -1,22 +1,128 @@
 {
-  "start": "2026-12-10",
-  "end": "2026-12-16",
+  "start": "2026-12-03",
+  "end": "2026-12-09",
   "source": "https://marchelaflamme.com/speciaux-hebdomadaires/",
   "items": [
-    {"id":"pork-tenderloin","category":"butcher","name":{"fr":"Filet de porc","en":"Pork tenderloin"},"price":{"fr":"3,49 $ / lb","en":"$3.49 / lb"},"detail":{"fr":"7,69 $ / kg","en":"$7.69 / kg"},"priceValue":3.49,"unitText":"per lb (also 7.69 CAD/kg)","image":"./assets/specials-20261210-pork.jpg","hero":true},
-    {"id":"blueberries","category":"produce","name":{"fr":"Chopine de bleuets","en":"Pint of blueberries"},"price":{"fr":"2,99 $ ch.","en":"$2.99 each"},"priceValue":2.99,"unitText":"each","image":"./assets/specials-20261210-blueberries.jpg","hero":true},
-    {"id":"salad-kit","category":"produce","name":{"fr":"Kit de salade Taylor Farms","en":"Taylor Farms salad kit"},"price":{"fr":"4,99 $ ch.","en":"$4.99 each"},"detail":{"fr":"238–377 g","en":"238–377 g"},"priceValue":4.99,"unitText":"each, 238–377 g","image":"./assets/specials-20261210-salad.jpg"},
-    {"id":"clementines","category":"produce","name":{"fr":"Clémentines","en":"Clementines"},"price":{"fr":"2,99 $","en":"$2.99"},"detail":{"fr":"2 lb","en":"2 lb"},"priceValue":2.99,"unitText":"2 lb","image":"./assets/specials-20261210-clementines.jpg","hero":true},
-    {"id":"gustav-cheddar","category":"deli","name":{"fr":"Cheddar extra fort Gustav","en":"Gustav extra-old cheddar"},"price":{"fr":"5,99 $","en":"$5.99"},"detail":{"fr":"250 g","en":"250 g"},"priceValue":5.99,"unitText":"per 250 g","image":"./assets/specials-20261210-gustav.jpg"},
-    {"id":"black-forest-ham","category":"deli","name":{"fr":"Jambon Forêt Noire Natural Selections","en":"Natural Selections Black Forest ham"},"price":{"fr":"2,39 $ / 100 g","en":"$2.39 / 100 g"},"priceValue":2.39,"unitText":"per 100 g","image":"./assets/specials-20261210-ham.jpg"},
-    {"id":"white-potatoes","category":"produce","name":{"fr":"Pommes de terre blanches ou Russet","en":"White or russet potatoes"},"price":{"fr":"2,99 $","en":"$2.99"},"detail":{"fr":"10 lb","en":"10 lb"},"priceValue":2.99,"unitText":"10 lb","image":"./assets/specials-20261210-potatoes.jpg"},
-    {"id":"deli-classic-smoked-beef","category":"deli","name":{"fr":"Bœuf fumé Deli Classic","en":"Deli Classic smoked beef"},"price":{"fr":"2,99 $ / 100 g","en":"$2.99 / 100 g"},"priceValue":2.99,"unitText":"per 100 g","image":"./assets/specials-20261210-smoked-beef.jpg"},
-    {"id":"natural-selections-chicken","category":"deli","name":{"fr":"Poulet au four Natural Selections","en":"Natural Selections oven-roasted chicken"},"price":{"fr":"2,59 $ / 100 g","en":"$2.59 / 100 g"},"priceValue":2.59,"unitText":"per 100 g","image":"./assets/specials-20261210-chicken.jpg","hero":true},
-    {"id":"st-albert-cheddar","category":"deli","name":{"fr":"Cheddar doux St-Albert","en":"St-Albert mild cheddar"},"price":{"fr":"1,99 $ / 100 g","en":"$1.99 / 100 g"},"priceValue":1.99,"unitText":"per 100 g","image":"./assets/specials-20261210-st-albert.jpg"},
-    {"id":"olive-oil","category":"grocery","name":{"fr":"Huile d’olive Compliments","en":"Compliments olive oil"},"price":{"fr":"8,97 $ ch.","en":"$8.97 each"},"detail":{"fr":"1 L","en":"1 L"},"priceValue":8.97,"unitText":"each, 1 L","image":"./assets/specials-20261210-oil.jpg"},
-    {"id":"havarti-cheese","category":"deli","name":{"fr":"Havarti régulier ou aux herbes","en":"Regular or herb Havarti"},"price":{"fr":"1,79 $ / 100 g","en":"$1.79 / 100 g"},"priceValue":1.79,"unitText":"per 100 g","image":"./assets/specials-20261210-havarti.jpg"},
-    {"id":"grated-cheese","category":"deli","name":{"fr":"Fromage râpé ou en brique Compliments","en":"Compliments grated cheese or cheese brick"},"price":{"fr":"4,77 $","en":"$4.77"},"detail":{"fr":"320–400 g","en":"320–400 g"},"priceValue":4.77,"unitText":"per 320–400 g","image":"./assets/specials-20261210-cheese.jpg"},
-    {"id":"catelli-pasta","category":"grocery","name":{"fr":"Pâtes Catelli","en":"Catelli pasta"},"price":{"fr":"1,25 $ ch.","en":"$1.25 each"},"detail":{"fr":"454 g","en":"454 g"},"priceValue":1.25,"unitText":"each, 454 g","image":"./assets/specials-20261210-pasta.jpg"},
-    {"id":"montellier-sparkling-water","category":"grocery","name":{"fr":"Eau pétillante Montellier","en":"Montellier sparkling water"},"price":{"fr":"5,99 $ ch.","en":"$5.99 each"},"detail":{"fr":"10 × 355 ml","en":"10 × 355 ml"},"priceValue":5.99,"unitText":"each, 10 × 355 ml","image":"./assets/specials-20261210-water.jpg"}
+    {
+      "id": "stewing-beef",
+      "category": "butcher",
+      "name": {"fr": "Cubes de bœuf à ragoût", "en": "Stewing beef cubes"},
+      "price": {"fr": "6,99 $ / lb", "en": "$6.99 / lb"},
+      "detail": {"fr": "15,41 $ / kg", "en": "$15.41 / kg"},
+      "priceValue": 6.99,
+      "unitText": "per lb (also 15.41 CAD/kg)",
+      "hero": true
+    },
+    {
+      "id": "green-zucchini",
+      "category": "produce",
+      "name": {"fr": "Courgette verte", "en": "Green zucchini"},
+      "price": {"fr": "Prix non indiqué sur l’affiche", "en": "Price not shown on the flyer"},
+      "priceValue": null
+    },
+    {
+      "id": "royal-gala-apples",
+      "category": "produce",
+      "name": {"fr": "Pommes Royal Gala", "en": "Royal Gala apples"},
+      "price": {"fr": "1,49 $ / lb", "en": "$1.49 / lb"},
+      "detail": {"fr": "3,28 $ / kg", "en": "$3.28 / kg"},
+      "priceValue": 1.49,
+      "unitText": "per lb (also 3.28 CAD/kg)",
+      "hero": true
+    },
+    {
+      "id": "mere-michel-ham",
+      "category": "deli",
+      "name": {"fr": "Jambon Forêt Noire Mère Michel", "en": "Mère Michel Black Forest ham"},
+      "price": {"fr": "1,69 $ / 100 g", "en": "$1.69 / 100 g"},
+      "priceValue": 1.69,
+      "unitText": "per 100 g",
+      "hero": true
+    },
+    {
+      "id": "saputo-feta",
+      "category": "deli",
+      "name": {"fr": "Feta Saputo", "en": "Saputo feta"},
+      "price": {"fr": "3,99 $", "en": "$3.99"},
+      "detail": {"fr": "200 g", "en": "200 g"},
+      "priceValue": 3.99,
+      "unitText": "per 200 g"
+    },
+    {
+      "id": "broccoli",
+      "category": "produce",
+      "name": {"fr": "Brocoli", "en": "Broccoli"},
+      "price": {"fr": "2,49 $ ch.", "en": "$2.49 each"},
+      "priceValue": 2.49,
+      "unitText": "each"
+    },
+    {
+      "id": "granny-smith-apples",
+      "category": "produce",
+      "name": {"fr": "Pommes Granny Smith", "en": "Granny Smith apples"},
+      "price": {"fr": "1,49 $ / lb", "en": "$1.49 / lb"},
+      "detail": {"fr": "3,28 $ / kg", "en": "$3.28 / kg"},
+      "priceValue": 1.49,
+      "unitText": "per lb (also 3.28 CAD/kg)"
+    },
+    {
+      "id": "cambozola-blue-label",
+      "category": "deli",
+      "name": {"fr": "Cambozola Étiquette bleue", "en": "Cambozola Blue Label"},
+      "price": {"fr": "3,49 $ / 100 g", "en": "$3.49 / 100 g"},
+      "priceValue": 3.49,
+      "unitText": "per 100 g"
+    },
+    {
+      "id": "brie-francais",
+      "category": "deli",
+      "name": {"fr": "Brie français", "en": "French Brie"},
+      "price": {"fr": "2,39 $ / 100 g", "en": "$2.39 / 100 g"},
+      "priceValue": 2.39,
+      "unitText": "per 100 g"
+    },
+    {
+      "id": "deli-classic-beef-roast",
+      "category": "deli",
+      "name": {"fr": "Rôti de bœuf Deli Classic", "en": "Deli Classic beef roast"},
+      "price": {"fr": "2,99 $ / 100 g", "en": "$2.99 / 100 g"},
+      "priceValue": 2.99,
+      "unitText": "per 100 g"
+    },
+    {
+      "id": "maple-lodge-chicken",
+      "category": "deli",
+      "name": {"fr": "Poulet Maple Lodge cajun, régulier ou fumé", "en": "Maple Lodge chicken, Cajun, regular or smoked"},
+      "price": {"fr": "2,39 $ / 100 g", "en": "$2.39 / 100 g"},
+      "priceValue": 2.39,
+      "unitText": "per 100 g"
+    },
+    {
+      "id": "ristorante-pizza",
+      "category": "grocery",
+      "name": {"fr": "Pizza Dr. Oetker Ristorante et Casa di Mama", "en": "Dr. Oetker Ristorante and Casa di Mama pizza"},
+      "price": {"fr": "3,47 $ ch.", "en": "$3.47 each"},
+      "detail": {"fr": "288–320 g", "en": "288–320 g"},
+      "priceValue": 3.47,
+      "unitText": "each, 288–320 g"
+    },
+    {
+      "id": "campbells-broth",
+      "category": "grocery",
+      "name": {"fr": "Bouillons assortis Campbell’s", "en": "Campbell’s assorted broth"},
+      "price": {"fr": "1,99 $ ch.", "en": "$1.99 each"},
+      "detail": {"fr": "960 ml", "en": "960 ml"},
+      "priceValue": 1.99,
+      "unitText": "each, 960 ml"
+    },
+    {
+      "id": "pure-maple-syrup",
+      "category": "grocery",
+      "name": {"fr": "Sirop d’érable pur", "en": "Pure maple syrup"},
+      "price": {"fr": "5,99 $ ch.", "en": "$5.99 each"},
+      "detail": {"fr": "540 ml", "en": "540 ml"},
+      "priceValue": 5.99,
+      "unitText": "each, 540 ml"
+    }
   ]
 }
